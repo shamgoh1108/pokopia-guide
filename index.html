@@ -57,7 +57,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-padding-top: 130px; }
+    html { scroll-padding-top: 84px; }
 
     body {
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
@@ -66,7 +66,7 @@
       line-height: 1.65;
     }
 
-    .container { max-width: 760px; margin: 0 auto; padding: 0 16px 5rem; }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 16px 8rem; }
 
     /* ---------- header ---------- */
     header { text-align: center; padding: 1.75rem 16px 1rem; }
@@ -112,25 +112,112 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    nav {
+    /* ---------- bottom menu ---------- */
+    #tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
       display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
-      margin-top: 0.55rem;
-      padding-bottom: 0.15rem;
-      scrollbar-width: none;
+      justify-content: center;
+      background: var(--bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
     }
-    nav::-webkit-scrollbar { display: none; }
-    nav a {
-      flex-shrink: 0;
+    #tabs a, #tabs button {
+      flex: 1;
+      max-width: 150px;
+      min-height: 52px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      color: var(--accent);
+      background: none;
+      border: none;
+      border-radius: 12px;
+      padding: 0.3rem 0.1rem;
+      cursor: pointer;
+    }
+    #tabs a:active, #tabs button:active { background: var(--accent-soft); }
+    #tabs .ico { display: block; font-size: 1.3rem; line-height: 1.25; }
+    #tab-count {
+      background: var(--pink);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      padding: 0 0.4rem;
+      margin-left: 0.2rem;
+    }
+    #menu {
+      width: 100%;
+      max-width: 760px;
+      max-height: 85vh;
+      margin: auto auto 0;
+      border: none;
+      border-radius: 18px 18px 0 0;
+      background: var(--card);
+      color: var(--text);
+      padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    #menu::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; }
+    .menu-top h2 { font-size: 1.2rem; color: var(--accent); }
+    .menu-top .small-btn { min-height: 40px; }
+    .menu-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .menu-links a {
       background: var(--accent-soft);
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
     }
+
+    /* ---------- event countdown ---------- */
+    .event-now { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 8px; padding: 0.65rem 0.9rem; margin-bottom: 0.75rem; }
+    .event-now b { color: var(--gold); }
+
+    /* ---------- shopping list ---------- */
+    .heart {
+      float: right;
+      font-size: 1.4rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: var(--pink);
+      cursor: pointer;
+      padding: 0.35rem 0.5rem;
+      margin: -0.25rem -0.4rem -0.25rem 0.3rem;
+    }
+    .want { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .want .name { flex: 1 1 6rem; min-width: 0; }
+    .want .note { flex-basis: 100%; color: var(--muted); font-size: 0.85rem; }
+    .step {
+      width: 40px;
+      height: 40px;
+      font: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .step:disabled { opacity: 0.35; cursor: default; }
+    .qty { min-width: 2rem; text-align: center; font-weight: 700; }
+    .need { display: flex; gap: 0.5rem; align-items: flex-start; }
+    .need label { flex: 1; min-width: 0; }
+    .need small { display: block; }
+
     #no-results { display: none; text-align: center; color: var(--muted); padding: 2rem 0; }
 
     /* ---------- sections ---------- */
@@ -265,7 +352,7 @@
     #top-btn {
       position: fixed;
       right: 16px;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      bottom: calc(82px + env(safe-area-inset-bottom));
       width: 48px;
       height: 48px;
       border-radius: 50%;
@@ -285,6 +372,42 @@
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
     footer a { color: var(--accent); }
 
+    /* item finder */
+    #item-search {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    #item-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+    .chip, .ing {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      cursor: pointer;
+    }
+    .ing { margin: 0.1rem 0.25rem 0.1rem 0; text-align: left; }
+    .item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.5rem; }
+    .item > summary { cursor: pointer; padding: 0.6rem 0.9rem; font-weight: 600; }
+    .item > summary small { color: var(--muted); font-weight: 400; margin-left: 0.3rem; }
+    .item > div { padding: 0 0.9rem 0.8rem; }
+    .item dt { color: var(--muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 0.55rem; }
+    .dlc { font-size: 0.7rem; font-weight: 700; background: var(--gold-soft); color: var(--gold); border-radius: 999px; padding: 0.05rem 0.5rem; margin-left: 0.3rem; white-space: nowrap; }
+    .more { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0; }
+    .rows { list-style: none; padding-left: 0; }
+    .rows > li { padding: 0.6rem 0; margin: 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+    .who { color: var(--muted); font-size: 0.9rem; }
+
     .install { font-size: 0.9rem; }
     .install li { margin-bottom: 0.3rem; }
   </style>
@@ -302,31 +425,6 @@
       <input id="search" type="search" placeholder="Search… e.g. Lapras, copper, bread" autocomplete="off">
       <button class="small-btn" id="toggle-all" type="button">Open all</button>
     </div>
-    <nav>
-      <a href="#today">Today</a>
-      <a href="#favs">Favourites</a>
-      <a href="#story">Story</a>
-      <a href="#collect">Pokémon</a>
-      <a href="#howto">How do I…</a>
-      <a href="#tricks">Tricks</a>
-      <a href="#skills">Skills</a>
-      <a href="#setups">Busy-bee setups</a>
-      <a href="#start">First steps</a>
-      <a href="#moves">Moves</a>
-      <a href="#habitats">Habitats</a>
-      <a href="#materials">Materials</a>
-      <a href="#farming">Farming</a>
-      <a href="#helpers">Helpers</a>
-      <a href="#homes">Homes</a>
-      <a href="#friends">Happiness</a>
-      <a href="#decor">Decorating</a>
-      <a href="#coins">Coins</a>
-      <a href="#cooking">Cooking</a>
-      <a href="#mosslax">Mosslax</a>
-      <a href="#islands">Dream Islands</a>
-      <a href="#ending">Ending</a>
-      <a href="#app">Install</a>
-    </nav>
   </div>
 </div>
 
@@ -338,6 +436,7 @@
   <details class="card" id="today" open>
     <summary><h2>☀️ Today's to-do</h2></summary>
     <div class="body">
+      <div id="event-now"></div>
       <div class="reset-note" id="reset-note">This list clears itself every morning at 5 AM.</div>
       <ul class="ticks" data-daily>
         <li><label><input type="checkbox" data-id="d-mosslax"><span><strong>Feed Mosslax</strong> one dish <small>· Spicy = more Pokémon, Plain = faster friendships (<a href="#mosslax">all buffs</a>)</small></span></label></li>
@@ -358,6 +457,33 @@
     <div class="body">
       <div id="fav-grid" class="fav-grid"></div>
       <p class="empty" id="fav-empty">Tap the ☆ next to any Pokémon in the <a href="#collect">Pokémon checklist</a> to pin it here, with where to find it.</p>
+    </div>
+  </details>
+
+  <!-- ITEM FINDER -->
+  <details class="card" id="items" open>
+    <summary><h2>🔎 Item finder: what is this for?</h2></summary>
+    <div class="body">
+      <p>Type any item to see what it does, where to get it, how to craft it, and everything it makes. Tap ♡ to add it to your <a href="#list">shopping list</a>.</p>
+      <input id="item-search" type="search" placeholder="e.g. wastepaper, fluff, office desk" autocomplete="off" aria-label="Find an item">
+      <div class="chips" id="item-chips"></div>
+      <div id="item-results" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <!-- SHOPPING LIST -->
+  <details class="card" id="list" open>
+    <summary><h2>🛒 Shopping list</h2></summary>
+    <div class="body">
+      <p class="empty" id="list-empty">Find something you want in the <a href="#items">Item finder</a> and tap ♡. This adds up everything you need to make it.</p>
+      <div id="list-full" hidden>
+        <h3>I want to make</h3>
+        <ul class="rows" id="want-list"></ul>
+        <h3>What to collect</h3>
+        <div class="progress" id="need-progress"></div>
+        <ul class="ticks" id="need-list"></ul>
+        <button class="small-btn" id="list-clear" type="button" style="min-height:40px">Clear the whole list</button>
+      </div>
     </div>
   </details>
 
@@ -680,22 +806,61 @@
 
   <!-- MATERIALS -->
   <details class="card" id="materials">
-    <summary><h2>⛏️ Where to get materials</h2></summary>
+    <summary><h2>⛏️ Materials: what they do &amp; where to get them</h2></summary>
     <div class="body">
+      <h3>Quick answers</h3>
+      <ul>
+        <li><strong>Wastepaper</strong> is old scrap paper. Give it to a <strong>Recycle</strong> Pokémon like <span class="pk" data-dex="568">Trubbish</span> and each piece becomes <strong>2 Paper</strong>. You can also craft cardboard boxes and pinwheels with it.</li>
+        <li><strong>Paper</strong> makes books, posters, calendars and all the wallpapers (6 Paper each). The ending needs 10.</li>
+        <li><strong>Nonburnable garbage</strong> is the rubbish you find lying around. A <strong>Recycle</strong> Pokémon turns it into <strong>Iron ore</strong>. It also makes garbage bags (for Trubbish's habitat) and scrap cubes.</li>
+        <li><strong>Cotton Spores</strong> were a special event item for Hoppip in March 2026. You swapped them for picnic items, and no recipe uses them.</li>
+        <li><strong>Fluff</strong> is the "cotton" you need for beds, sofas, cushions and rugs. Get it from <span class="pk" data-dex="179">Mareep</span> or <span class="pk" data-dex="333">Swablu</span>, who drop it near their home.</li>
+      </ul>
+
+      <h3>Turn this into that</h3>
+      <p>Hold the item, talk to a Pokémon with the right skill, and pick how many. Come back a bit later to collect.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Material</th><th>How to get it</th></tr></thead>
+          <thead><tr><th>Give this</th><th>To get</th><th>How</th></tr></thead>
           <tbody>
-            <tr><td><strong>Lumber</strong></td><td>Use Cut on trees and logs to get Small Logs. Give 10 logs to a <strong>Chop</strong> Pokémon (Scyther, Pinsir) and you get 50 Lumber back. Much faster than picking up scraps.</td></tr>
-            <tr><td><strong>Stone</strong></td><td>Use Rock Smash on any grey rock. Works everywhere.</td></tr>
-            <tr><td><strong>Iron Ore</strong></td><td>Mine it in Rocky Ridges, Rock Smash piles of metal, or give rubbish to a <strong>Recycle</strong> Pokémon like Trubbish.</td></tr>
-            <tr><td><strong>Gold / Copper Ore</strong></td><td>Dream Islands (Arcanine and Clefairy dolls), or hard rocks after a Hamburger Steak.</td></tr>
-            <tr><td><strong>Bricks</strong></td><td>Give Squishy Clay to a fire Pokémon.</td></tr>
-            <tr><td><strong>Paper</strong></td><td>Give Wastepaper to a Recycle Pokémon.</td></tr>
-            <tr><td><strong>Ingots</strong></td><td>Build a furnace and smelt ore with a fire Pokémon.</td></tr>
+            <tr><td>1 Small log</td><td><strong>5 Lumber</strong></td><td>Chop Pokémon</td></tr>
+            <tr><td>1 Squishy clay</td><td><strong>1 Brick</strong></td><td>Burn Pokémon</td></tr>
+            <tr><td>1 Wastepaper</td><td><strong>2 Paper</strong></td><td>Recycle Pokémon</td></tr>
+            <tr><td>Nonburnable garbage</td><td><strong>Iron ore</strong></td><td>Recycle Pokémon</td></tr>
+            <tr><td>1 Copper, Iron or Gold ore</td><td><strong>1 ingot</strong></td><td>Smelting furnace + Burn Pokémon</td></tr>
+            <tr><td>Pokémetal fragments</td><td><strong>Pokémetal</strong></td><td>Smelting furnace + Burn Pokémon</td></tr>
+            <tr><td>1 Sand, sandstone or volcanic ash</td><td><strong>1 Glass</strong></td><td>Smelting furnace + Burn Pokémon</td></tr>
+            <tr><td>Limestone</td><td><strong>Concrete</strong></td><td>Concrete mixer touching water + Crush Pokémon. Most guides say 1 Limestone makes 4, but some say 1.</td></tr>
+            <tr><td>1 Iron ingot</td><td><strong>3 Tinkagears</strong></td><td>Tinkmaster in Skylands</td></tr>
+            <tr><td>Berries</td><td><strong>Paint</strong></td><td>Crush Pokémon (colours below)</td></tr>
+            <tr><td>99 Stardust</td><td><strong>1 Star Piece</strong></td><td>Workbench</td></tr>
+            <tr><td>Star Piece</td><td><strong>Rare Pokémetal</strong></td><td>Porygon-Z (Rarify)</td></tr>
+            <tr><td>3 Honey</td><td><strong>Random furniture</strong></td><td>Vespiquen, up to 4 times a day</td></tr>
+            <tr><td>Watermelon</td><td><strong>Watermelon slices</strong></td><td>Chop Pokémon <span class="dlc">DLC</span></td></tr>
+            <tr><td>Grubby pearl</td><td><strong>Shiny pearl</strong></td><td>Scrub Pokémon like Shellder <span class="dlc">DLC</span></td></tr>
           </tbody>
         </table>
       </div>
+
+      <h3>Paint colours</h3>
+      <p>Smearguru in Bleak Beach uses paint to recolour your things. A Crush Pokémon turns berries into paint, sometimes with a bonus colour:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Berry</th><th>Paint</th><th>Possible bonus</th></tr></thead>
+          <tbody>
+            <tr><td>Leppa</td><td><strong>Red</strong></td><td>White</td></tr>
+            <tr><td>Chesto</td><td><strong>Blue</strong></td><td>White</td></tr>
+            <tr><td>Lum</td><td><strong>Green</strong></td><td>White</td></tr>
+            <tr><td>Pecha</td><td><strong>Pink</strong></td><td>Black</td></tr>
+            <tr><td>Rawst</td><td><strong>Cyan</strong></td><td>Black</td></tr>
+            <tr><td>Aspear</td><td><strong>Yellow</strong></td><td>Black</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Every material</h3>
+      <p>Tap a name to see everything it makes.</p>
+      <div id="material-tables"></div>
       <div class="tip"><strong>Tip:</strong> In every new area, make friends with at least one Chop, Crush, Burn and Recycle Pokémon early. Then you'll never get stuck waiting on a material.</div>
     </div>
   </details>
@@ -772,7 +937,9 @@
             <tr><td>Bread Bowl</td><td>Burn (Charmander, Torchic)</td></tr>
             <tr><td>Fluffy Bread</td><td>Water (Azumarill, Poliwrath)</td></tr>
             <tr><td>Recycled Bread</td><td>Recycle (Trubbish)</td></tr>
-            <tr><td>Explosive Hamburger Steak</td><td>Explode (Voltorb)</td></tr>
+            <tr><td>Explosive Hamburger Steak <span class="dlc">DLC</span></td><td>Explode (Voltorb)</td></tr>
+            <tr><td>Red-hot Smoothie <span class="dlc">DLC</span></td><td>Burn (Charmander, Torchic)</td></tr>
+            <tr><td>Sweet Decorated Toast <span class="dlc">DLC</span></td><td>Trendsetting (Alcremie)</td></tr>
           </tbody>
         </table>
       </div>
@@ -807,33 +974,9 @@
     <summary><h2>🏷️ Pokémon skills explained</h2></summary>
     <div class="body">
       <p>Every Pokémon has one or two <strong>skills</strong> (the game calls them "specialties"). You can see them in the Pokédex under <strong>"Specialties and Likes"</strong>, and on each Pokémon in the <a href="#collect">checklist</a>. Skills can't be changed.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Skill</th><th>What it does</th><th>Who has it</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Build</strong></td><td>Builds houses and buildings from kits</td><td>Timburr, Machop, Machoke, Cubone, Riolu, Lucario</td></tr>
-            <tr><td><strong>Gather</strong></td><td>Picks up items lying on the ground and puts them in a nearby Community Box</td><td>Machop, Machoke</td></tr>
-            <tr><td><strong>Litter</strong></td><td>Drops free items near its home every day (see <a href="#setups">what each drops</a>)</td><td>Combee, Venusaur, Mareep, Bellsprout, Clodsire</td></tr>
-            <tr><td><strong>Search</strong></td><td>Finds hidden items buried underground or in hard-to-reach spots</td><td>Drilbur, Skwovet, Venonat, Growlithe, Pidgey</td></tr>
-            <tr><td><strong>Chop</strong></td><td>Turns Small Logs into Lumber, and slices watermelons</td><td>Scyther, Rookidee, Pinsir</td></tr>
-            <tr><td><strong>Crush</strong></td><td>Breaks rocks into Stone and Ore, and crushes berries into paint</td><td>Geodude, Graveler</td></tr>
-            <tr><td><strong>Burn</strong></td><td>Lights campfires and ovens, smelts ore, and bakes clay into bricks</td><td>Charmander, Torchic, Scorbunny, Growlithe</td></tr>
-            <tr><td><strong>Water</strong></td><td>Waters plants and fills water basins. Near a full basin, it waters crops for you.</td><td>Squirtle, Piplup, Lapras, Froakie, Marill</td></tr>
-            <tr><td><strong>Grow</strong></td><td>Makes crops and plants grow faster</td><td>Bulbasaur, Oddish, Rowlet, Venusaur</td></tr>
-            <tr><td><strong>Generate</strong></td><td>Makes electricity for lights and machines</td><td>Pikachu, Pichu, Pawmi, Raikou</td></tr>
-            <tr><td><strong>Recycle</strong></td><td>Turns rubbish into Iron Ore and Wastepaper into Paper</td><td>Trubbish</td></tr>
-            <tr><td><strong>Trade</strong></td><td>Swaps items with you, and can turn common items into rarer ones</td><td>Hitmonchan, Zorua, Eevee, Hoothoot, Blastoise</td></tr>
-            <tr><td><strong>Hype</strong></td><td>Cheers up nearby Pokémon. Needed for the Rocky Ridges party.</td><td>Ludicolo, Skwovet, Marill, Azurill</td></tr>
-            <tr><td><strong>Fly</strong></td><td>Flies you to places, or to a Pokémon you're looking for</td><td>Pidgey, Hoothoot, Charizard, Dragonite</td></tr>
-            <tr><td><strong>Teleport</strong></td><td>Instantly takes you to places you've been</td><td>Mewtwo, Slowking</td></tr>
-            <tr><td><strong>Storage</strong></td><td>Carries extra items for you while following</td><td>Gulpin</td></tr>
-            <tr><td><strong>Bulldoze</strong></td><td>Flattens land and clears rubble</td><td>Onix, Snorlax</td></tr>
-            <tr><td><strong>Explode</strong></td><td>Clears big obstacles fast</td><td>Voltorb, Electrode</td></tr>
-            <tr><td><strong>Yawn</strong></td><td>Used in the Withered Wasteland story</td><td>Slowpoke</td></tr>
-            <tr><td><strong>Dream Island</strong></td><td>Flies you to Dream Islands</td><td>Drifloon</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Here is every skill and <strong>every Pokémon that has it</strong>:</p>
+      <div id="skill-list"></div>
+      <p class="more">* needs the Expansion Pass &nbsp; † from a special event</p>
     </div>
   </details>
 
@@ -856,17 +999,21 @@
         <table>
           <thead><tr><th>Item</th><th>Pokémon</th><th>Useful for</th></tr></thead>
           <tbody>
-            <tr><td><strong>Honey</strong></td><td>Combee</td><td>Cooking, attracting Pokémon, the Rocky Ridges party (needs 5)</td></tr>
-            <tr><td><strong>Fluff</strong></td><td>Mareep, Flaaffy, Swablu, Altaria, Jumpluff</td><td>Crafting, ending delivery 3</td></tr>
+            <tr><td><strong>Honey</strong></td><td>Combee, Butterfree <span class="dlc">DLC</span></td><td>Cooking, attracting Pokémon, the Rocky Ridges party (needs 5)</td></tr>
+            <tr><td><strong>Fluff</strong></td><td>Mareep, Flaaffy, Swablu, Altaria, Jumpluff (event)</td><td>Crafting, ending delivery 3</td></tr>
             <tr><td><strong>Squishy Clay</strong></td><td>Clodsire, Paldean Wooper, Trapinch</td><td>Give it to a Burn Pokémon to make <strong>Bricks</strong></td></tr>
             <tr><td><strong>Iron Ore</strong></td><td>Glimmet, Glimmora</td><td>Ingots, Skylands floors</td></tr>
             <tr><td><strong>Small Log</strong></td><td>Haxorus</td><td>Lumber. Haxorus also has Chop, so it makes lumber by itself.</td></tr>
-            <tr><td><strong>Vine Rope</strong></td><td>Bellsprout, Weepinbell, Tangela, Snivy</td><td>Crafting</td></tr>
-            <tr><td><strong>Twine</strong></td><td>Spinarak, Ariados, Larvesta, Volcarona</td><td>Crafting</td></tr>
+            <tr><td><strong>Vine Rope</strong></td><td>Bellsprout, Weepinbell, Tangela, Tangrowth, Snivy, Servine, Serperior</td><td>Crafting</td></tr>
+            <tr><td><strong>Twine</strong></td><td>Spinarak, Ariados, Larvesta, Volcarona. Caterpie, Metapod <span class="dlc">DLC</span></td><td>Crafting</td></tr>
             <tr><td><strong>Leaf</strong></td><td>Venusaur, Vileplume</td><td>Salads</td></tr>
-            <tr><td><strong>Stone</strong></td><td>Blissey, Rampardos, Bastiodon</td><td>Building</td></tr>
+            <tr><td><strong>Stone</strong></td><td>Blissey, Rampardos, Bastiodon, Tyrantrum, Aurorus</td><td>Building</td></tr>
             <tr><td><strong>Sturdy Stick</strong></td><td>Cacturne</td><td>Campfires, crafting</td></tr>
-            <tr><td><strong>Rubbish</strong></td><td>Grimer, Muk, Garbodor</td><td>Give it to a Recycle Pokémon to get Iron Ore</td></tr>
+            <tr><td><strong>Rubbish</strong> (Nonburnable garbage)</td><td>Grimer, Muk, Garbodor. Dhelmise <span class="dlc">DLC</span></td><td>Give it to a Recycle Pokémon to get Iron Ore</td></tr>
+            <tr><td><strong>Stardust</strong></td><td>Jirachi (event)</td><td>99 make a Star Piece</td></tr>
+            <tr><td><strong>Seashell</strong></td><td>Shellder, Cloyster <span class="dlc">DLC</span></td><td>Beach walls and marine furniture</td></tr>
+            <tr><td><strong>Black Paint</strong></td><td>Seadra, Kingdra <span class="dlc">DLC</span></td><td>Painting</td></tr>
+            <tr><td><strong>White Paint</strong></td><td>Milcery <span class="dlc">DLC</span></td><td>Painting</td></tr>
           </tbody>
         </table>
       </div>
@@ -1010,6 +1157,54 @@
           </tbody>
         </table>
       </div>
+      <h3>All the ingredients</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ingredient</th><th>Flavour</th><th>Where to get it</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Leaf</strong></td><td>–</td><td>Cut tall grass or vines</td></tr>
+            <tr><td><strong>Fresh Water</strong></td><td>Plain</td><td>Vending machines, or the shop from Rocky Ridges Lv. 3</td></tr>
+            <tr><td><strong>Wheat</strong></td><td>Dry</td><td>Grow it, or find it in Rocky Ridges and Skylands</td></tr>
+            <tr><td><strong>Bean</strong></td><td>Sweet</td><td>Grow it, or find it in Rocky Ridges</td></tr>
+            <tr><td><strong>Tomato</strong></td><td>Sour</td><td>Grow it, or find it in Skylands</td></tr>
+            <tr><td><strong>Potato</strong></td><td>Bitter</td><td>Dragonite Doll island, then grow it</td></tr>
+            <tr><td><strong>Fresh carrot</strong></td><td>Spicy</td><td>Wild in Withered Wasteland and Palette Town</td></tr>
+            <tr><td><strong>Seaweed</strong></td><td>Bitter</td><td>Washed up in Bleak Beach and Palette Town</td></tr>
+            <tr><td><strong>Cave mushrooms</strong></td><td>Dry</td><td>Caves in Rocky Ridges, Clefairy Doll island</td></tr>
+            <tr><td><strong>Leppa Berry</strong></td><td>Plain</td><td>Trees almost everywhere</td></tr>
+            <tr><td><strong>Chesto Berry</strong></td><td>Dry</td><td>See <a href="#howto">all the berries</a></td></tr>
+            <tr><td><strong>Rawst Berry</strong></td><td>Bitter</td><td>See <a href="#howto">all the berries</a></td></tr>
+            <tr><td><strong>Aspear Berry</strong></td><td>Sour</td><td>See <a href="#howto">all the berries</a></td></tr>
+            <tr><td><strong>Pecha Berry</strong></td><td>Sweet</td><td>See <a href="#howto">all the berries</a></td></tr>
+            <tr><td><strong>Lum Berry</strong></td><td>Plain</td><td>See <a href="#howto">all the berries</a></td></tr>
+            <tr><td><strong>Honey</strong></td><td>–</td><td>Sparkling flowers, or Combee</td></tr>
+            <tr><td><strong>Soda Pop, Moomoo Milk Coffee, Roserade Tea, Chili sauce</strong></td><td>Sour, Sweet, Dry, Spicy</td><td>Vending machines</td></tr>
+            <tr><td><strong>Watermelon slice</strong> <span class="dlc">DLC</span></td><td>Sweet</td><td>Watermelons in Bubbly Basin, sliced by a Chop Pokémon</td></tr>
+            <tr><td><strong>Sea grapes</strong> <span class="dlc">DLC</span></td><td>Bitter</td><td>Bubbly Basin</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Every dish</h3>
+      <p>You need 1 of each ingredient listed. "More things you like" can be any ingredients. If a helper is listed, bring a Pokémon with that skill.</p>
+      <p>If your mix fits two dishes, you get the one <strong>further down the list</strong>.</p>
+      <div id="dish-tables"></div>
+
+      <h3>🎉 Party food</h3>
+      <ul>
+        <li><strong>Curry and rice:</strong> put 15 Leppa Berries, 15 Wheat, 15 Beans and 5 Honey in the <strong>Party cooking pot</strong>, with a <strong>Party</strong> Pokémon there.</li>
+        <li><strong>Party cake:</strong> put 15 Red gift boxes in the <strong>Snowflake party cooking pot</strong>, with a <strong>Build</strong> Pokémon there. Only for <a href="#events">Delibird's event</a>.</li>
+      </ul>
+
+      <h3>Drinks do something funny</h3>
+      <p>After Piplup's request with Paldean Wooper in Bleak Beach, you can sip a drink and spit it out to place water wherever you like:</p>
+      <ul>
+        <li><strong>Fresh Water:</strong> normal water</li>
+        <li><strong>Soda Pop:</strong> ocean water (good for ocean habitats)</li>
+        <li><strong>Moomoo Milk Coffee:</strong> muddy water</li>
+        <li><strong>Roserade Tea:</strong> hot-spring water</li>
+        <li><strong>Chili sauce:</strong> lava. It hurts, so be careful! Water Gun turns it into black rock.</li>
+      </ul>
       <div class="must"><strong>Recipes worth knowing</strong>
         <ul>
           <li><strong>Simple Salad:</strong> leaf + anything</li>
@@ -1036,6 +1231,15 @@
         <li><strong>Sour:</strong> better items in the shop</li>
         <li><strong>Plain:</strong> make friends with Pokémon faster</li>
       </ul>
+      <p><strong>Better food means a bigger bonus:</strong> berries, vegetables and drinks are weakest, simple dishes are in the middle, and fancy dishes are strongest. The strongest ones by flavour:</p>
+      <ul>
+        <li><strong>Spicy:</strong> Crouton salad, Healthy soup or Bread bowl</li>
+        <li><strong>Sweet:</strong> Fluffy bread</li>
+        <li><strong>Bitter:</strong> Bitter hamburger steak</li>
+        <li><strong>Dry:</strong> Crushed-berry salad</li>
+        <li><strong>Sour:</strong> Flavorful soup</li>
+        <li><strong>Plain:</strong> Vibrant hamburger steak</li>
+      </ul>
     </div>
   </details>
 
@@ -1053,17 +1257,58 @@
         <table>
           <thead><tr><th>Doll</th><th>Island</th><th>Good for</th><th>Legendary</th></tr></thead>
           <tbody>
-            <tr><td>Eevee</td><td>Wasteland</td><td>Leppa Berries, Vine Rope</td><td>Suicune</td></tr>
-            <tr><td>Pikachu</td><td>Ocean</td><td>Twine, Seashells</td><td>Raikou</td></tr>
-            <tr><td>Clefairy</td><td>Rock Peak</td><td>Copper Ore, Limestone</td><td>None</td></tr>
-            <tr><td>Arcanine</td><td>Volcanic</td><td>Iron &amp; Gold Ore</td><td>Entei</td></tr>
-            <tr><td>Dragonite</td><td>Sky</td><td>Pokémetal, Crystals</td><td>None</td></tr>
+            <tr><td>Eevee</td><td>Wasteland</td><td>Leppa Berries, Vine Rope, Glowing Mushrooms</td><td>Suicune</td></tr>
+            <tr><td>Pikachu</td><td>Ocean</td><td>Twine, Sea Glass, Seashells</td><td>Raikou</td></tr>
+            <tr><td>Clefairy</td><td>Rock Peak</td><td>Copper Ore, Limestone, Cave Mushrooms</td><td>None</td></tr>
+            <tr><td>Arcanine</td><td>Volcanic</td><td>Iron &amp; Gold Ore, Glowing Stone</td><td>Entei</td></tr>
+            <tr><td>Dragonite</td><td>Sky</td><td>Wastepaper, Pokémetal, Crystals</td><td>None</td></tr>
+            <tr><td>Starmie <span class="dlc">DLC</span></td><td>–</td><td>Sea Grapes, Small Coral, Grubby Pearls</td><td>–</td></tr>
+            <tr><td>Butterfree <span class="dlc">DLC</span></td><td>–</td><td>Lovely Flowers, Ribbon, Stylish Relics</td><td>–</td></tr>
             <tr><td>Ditto / Substitute</td><td>Random</td><td>A bit of everything</td><td>Ditto Doll: Entei, Suicune or Mewtwo</td></tr>
           </tbody>
         </table>
       </div>
       <div class="tip"><strong>Tip:</strong> You only get <strong>one island a day</strong>. You can go back as often as you like, but things don't grow back until tomorrow. Empty your bag before you go! Need copper for Skylands 3F? Use the Clefairy Doll.</div>
       <p>Legendaries are rare. Some hide in caves you have to break into, so eat a <strong>Hamburger Steak</strong> first to power up Rock Smash.</p>
+    </div>
+  </details>
+
+  <!-- EVENTS -->
+  <details class="card" id="events">
+    <summary><h2>🎁 Special events</h2></summary>
+    <div class="body">
+      <p>During an event, a Pokémon visits the Pokémon Center and swaps gifts for special items you find on <a href="#islands">Dream Islands</a>.</p>
+      <h3>🎄 Delibird's Gift Swap</h3>
+      <ul>
+        <li><strong>Part 1: 11–26 December 2026.</strong> Collect <strong>White gift boxes</strong> on Dream Islands and swap them with Delibird.</li>
+        <li><strong>Part 2: 26 December 2026 – 10 January 2027.</strong> Swap <strong>Red gift boxes</strong> for New Year items. Host a party for fireworks at midnight on 1 January.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part 1 item</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Snowflake party cooking pot, Jukebox, Ornamental Stantler, Delibird clock</td><td>10 White gift boxes each</td></tr>
+            <tr><td>Sleigh, Decorated tree, Presents, Stocking, Special platter, Festive awning, Festive wall decoration (you get 10)</td><td>5 White gift boxes each</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip"><strong>Tip:</strong> Get the Snowflake party cooking pot first. Put 15 Red gift boxes in it, with a <strong>Build</strong> Pokémon there, to hold a party and get a cake for Delibird, who gives you something for Part 2.</div>
+
+      <h3>Past events</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>When (2026)</th><th>Item to collect</th></tr></thead>
+          <tbody>
+            <tr><td>Apples to Applin</td><td>16 Nov – 1 Dec</td><td>Syrupy Apple</td></tr>
+            <tr><td>Pumpkaboo's Sweet Surprises</td><td>17 Oct – 1 Nov</td><td>Pumpkin candy</td></tr>
+            <tr><td>Fetching Scales for Feebas</td><td>13 – 28 Aug</td><td>Prism scale</td></tr>
+            <tr><td>Wish Upon a Jirachi</td><td>23 Jun – 8 Jul</td><td>–</td></tr>
+            <tr><td>Sableye's Gem Hunt</td><td>29 Apr – 14 May</td><td>Red crystal fragment</td></tr>
+            <tr><td>More Spores for Hoppip</td><td>10 – 25 Mar</td><td>Cotton Spores</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Still have leftover event items? They aren't used in any crafting recipe, so there's no harm in keeping them as souvenirs.</p>
     </div>
   </details>
 
@@ -1096,32 +1341,82 @@
         <li><strong>iPhone (Safari):</strong> tap the Share button → <strong>Add to Home Screen</strong>.</li>
         <li><strong>Android (Chrome):</strong> tap the ⋮ menu → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
       </ul>
-      <p>Your ticks and favourites are saved on this phone.</p>
+      <p>Your ticks, favourites and shopping list are saved on this phone.</p>
     </div>
   </details>
 
   <footer>
     Made with 💚 for Bao.<br>
+    Item, recipe and skill facts from <a href="https://www.serebii.net/pokemonpokopia/">Serebii</a> and <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Pokopia">Bulbapedia</a> (December 2026, version 3.0.0).<br>
     Stuck? <a href="https://www.pockettactics.com/pokemon-pokopia/habitats">Pocket Tactics</a> · <a href="https://rankedboost.com/pokopia/guides/dream-islands/">RankedBoost</a> · <a href="https://pokopia.center/posts/pokopia-important-requests-walkthrough-2026/">Story walkthrough</a>
   </footer>
 
 </div>
 
+<nav id="tabs" aria-label="Main menu">
+  <a href="#today"><span class="ico" aria-hidden="true">☀️</span>Today</a>
+  <a href="#items"><span class="ico" aria-hidden="true">🔎</span>Find</a>
+  <a href="#collect"><span class="ico" aria-hidden="true">📋</span>Pokémon</a>
+  <a href="#list"><span class="ico" aria-hidden="true">🛒</span>List<span id="tab-count" hidden></span></a>
+  <button type="button" id="menu-btn" aria-haspopup="dialog"><span class="ico" aria-hidden="true">☰</span>More</button>
+</nav>
+
+<dialog id="menu" aria-label="All sections">
+  <div class="menu-top"><h2>All sections</h2><button class="small-btn" id="menu-close" type="button">Close</button></div>
+  <h3>Play</h3>
+  <div class="menu-links">
+    <a href="#favs">💖 Favourites</a>
+    <a href="#story">🗺️ Story</a>
+    <a href="#start">🌱 First steps</a>
+    <a href="#howto">❓ How do I…</a>
+    <a href="#tricks">🧠 Tricks</a>
+    <a href="#events">🎁 Events</a>
+    <a href="#islands">🎈 Dream Islands</a>
+    <a href="#ending">🏁 Ending</a>
+  </div>
+  <h3>Pokémon</h3>
+  <div class="menu-links">
+    <a href="#habitats">🌼 Habitats</a>
+    <a href="#skills">🏷️ Skills</a>
+    <a href="#helpers">🤝 Helpers</a>
+    <a href="#friends">😊 Happiness</a>
+    <a href="#moves">✨ Moves</a>
+    <a href="#setups">🐝 Busy-bee setups</a>
+  </div>
+  <h3>Make and build</h3>
+  <div class="menu-links">
+    <a href="#materials">⛏️ Materials</a>
+    <a href="#cooking">🍞 Cooking</a>
+    <a href="#mosslax">🍽️ Mosslax</a>
+    <a href="#farming">🌾 Farming</a>
+    <a href="#homes">🏡 Homes</a>
+    <a href="#decor">🎀 Decorating</a>
+    <a href="#coins">💰 Coins</a>
+  </div>
+  <h3>This guide</h3>
+  <div class="menu-links">
+    <a href="#app">📱 Put on home screen</a>
+  </div>
+</dialog>
+
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
+<script src="data.js?v=2"></script>
 <script>
 (function () {
   var SPRITE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
   var KEY = 'bao-pokopia';
 
   // ---------- saved state ----------
-  var state = { checks: {}, favs: {}, daily: { day: '', checks: {} } };
+  var state = { checks: {}, favs: {}, daily: { day: '', checks: {} }, want: {}, got: {} };
   try {
     var raw = JSON.parse(localStorage.getItem(KEY));
     if (raw) {
       state.checks = raw.checks || {};
       state.favs = raw.favs || {};
       state.daily = raw.daily || state.daily;
+      state.want = raw.want || {};
+      state.got = raw.got || {};
     }
   } catch (e) {}
   function save() {
@@ -1155,7 +1450,7 @@
       ['machoke', 67, 'Machoke', 'Build, Gather', 'Teaches Strength · 4 red tall grass + 2 sandbags'],
       ['graveler', 75, 'Graveler', 'Crush', 'Teaches Rollout · 4 moss + mossy boulder'],
       ['ludicolo', 272, 'Ludicolo', 'Water, Hype', 'Party helper · 4 duckweed + 2 water'],
-      ['dente', 820, 'Chef Dente', 'Cooking', 'Unlocks cooking · rescue him in Rocky Ridges'],
+      ['dente', 820, 'Chef Dente', 'Party', 'Unlocks cooking · rescue him in Rocky Ridges'],
       ['froakie', 656, 'Froakie', 'Water', 'Skylands · 4 pink tall grass + 2 water'],
       ['dragonite', 149, 'Dragonite', 'Water, Fly', 'Teaches Glide · canoe + 2 duckweed + 2 water, up high'],
       ['gyarados', 130, 'Gyarados', 'Water', 'Teaches Waterfall · Sparkling Skylands'],
@@ -1252,6 +1547,380 @@
     el.insertBefore(sprite(el.dataset.dex), el.firstChild);
   });
 
+  // ---------- items, dishes and skills (from data.js) ----------
+  var DATA = window.POKOPIA || { items: [], dishes: [], skills: {}, litter: {}, flavours: {} };
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); }
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // what an item turns into: [from, to, how]
+  var TURNS = [
+    ['Small log', 'Lumber', '1 → 5, Chop Pokémon'],
+    ['Squishy clay', 'Brick', '1 → 1, Burn Pokémon'],
+    ['Wastepaper', 'Paper', '1 → 2, Recycle Pokémon'],
+    ['Nonburnable garbage', 'Iron ore', 'Recycle Pokémon'],
+    ['Copper ore', 'Copper ingot', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Iron ore', 'Iron ingot', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Gold ore', 'Gold ingot', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Pokémetal fragment', 'Pokémetal', 'Smelting furnace + Burn Pokémon'],
+    ['Rare Pokémetal fragment', 'Rare Pokémetal', 'Smelting furnace + Burn Pokémon'],
+    ['Volcanic ash', 'Glass', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Sandstone', 'Glass', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Beach sand', 'Glass', '1 → 1, Smelting furnace + Burn Pokémon'],
+    ['Limestone', 'Concrete', 'Concrete mixer by water + Crush Pokémon'],
+    ['Iron ingot', 'Tinkagear', '1 → 3, Tinkmaster'],
+    ['Star Piece', 'Rare Pokémetal', 'Porygon-Z'],
+    ['Leppa Berry', 'Red paint', 'Crush Pokémon'],
+    ['Chesto Berry', 'Blue paint', 'Crush Pokémon'],
+    ['Lum Berry', 'Green paint', 'Crush Pokémon'],
+    ['Pecha Berry', 'Pink paint', 'Crush Pokémon'],
+    ['Rawst Berry', 'Cyan paint', 'Crush Pokémon'],
+    ['Aspear Berry', 'Yellow paint', 'Crush Pokémon'],
+    ['Watermelon', 'Watermelon slice', 'Chop Pokémon'],
+    ['Grubby pearl', 'Shiny pearl', 'Scrub Pokémon']
+  ];
+
+  var USED = {}, DISH = {}, KEYS = [];
+  DATA.items.forEach(function (it) {
+    KEYS.push({ name: norm(it[0]), text: norm(it[0] + ' ' + it[1] + ' ' + it[2]) });
+    it[4].forEach(function (r) { (USED[r[0]] = USED[r[0]] || []).push(it[0]); });
+  });
+  DATA.dishes.forEach(function (d) {
+    DISH[d[0]] = d;
+    d[2].forEach(function (n) { (USED[n] = USED[n] || []).push(d[0]); });
+  });
+
+  function itemButton(name, label) {
+    var b = make('button', 'ing', label || name);
+    b.type = 'button';
+    b.dataset.item = name;
+    return b;
+  }
+  // in a dish, any bread, soup, salad or steak will do, not only the simple one
+  function anyDish(n) { return n.indexOf('Simple ') === 0 ? 'Any ' + n.slice(7) : n; }
+  function filler(n) { return '+ ' + n + (n > 1 ? ' more things' : ' more thing') + ' you like'; }
+  function dlcTag() { return make('span', 'dlc', 'DLC'); }
+  function addPart(dl, title) {
+    dl.appendChild(make('dt', '', title));
+    return dl.appendChild(make('dd'));
+  }
+
+  function fillItem(box, it) {
+    var name = it[0], dl = make('dl'), dd, dish = DISH[name];
+    if (it[2]) addPart(dl, 'What it does').textContent = it[2];
+    if (dish) {
+      dd = addPart(dl, 'Cook it with');
+      dish[2].forEach(function (n) { dd.appendChild(itemButton(n, anyDish(n))); });
+      if (dish[6]) dd.appendChild(document.createTextNode(filler(dish[6])));
+      if (dish[3]) addPart(dl, 'Helper needed').textContent = dish[3] + ' Pokémon';
+    }
+    if (DATA.flavours[name.toLowerCase()]) addPart(dl, 'Flavour').textContent = DATA.flavours[name.toLowerCase()];
+    if (it[4].length) {
+      dd = addPart(dl, 'Craft it with');
+      it[4].forEach(function (r) { dd.appendChild(itemButton(r[0], (r[1] ? r[1] + ' × ' : '') + r[0])); });
+      if (it[7] > 1) addPart(dl, 'Makes').textContent = it[7] + ' at a time';
+      if (it[8]) addPart(dl, 'Guides disagree').textContent = it[8];
+      if (it[5]) addPart(dl, 'Get the recipe from').textContent = it[5];
+    }
+    if (it[3]) addPart(dl, 'Where to find it').textContent = it[3];
+    if (DATA.litter[name]) addPart(dl, 'Dropped by').textContent = DATA.litter[name].join(', ');
+    TURNS.forEach(function (t) {
+      if (t[0] === name) { dd = addPart(dl, 'Turns into'); dd.appendChild(itemButton(t[1])); dd.appendChild(document.createTextNode(t[2])); }
+      if (t[1] === name) { dd = addPart(dl, 'Made from'); dd.appendChild(itemButton(t[0])); dd.appendChild(document.createTextNode(t[2])); }
+    });
+    var used = USED[name];
+    if (used) {
+      dd = addPart(dl, 'Used to make (' + used.length + ')');
+      var rest = used.slice(24);
+      used.slice(0, 24).forEach(function (n) { dd.appendChild(itemButton(n)); });
+      if (rest.length) {
+        var more = make('button', 'small-btn', 'Show ' + rest.length + ' more');
+        more.type = 'button';
+        more.addEventListener('click', function () {
+          more.remove();
+          rest.forEach(function (n) { dd.appendChild(itemButton(n)); });
+        });
+        dd.appendChild(more);
+      }
+    }
+    if (!dl.children.length) addPart(dl, 'Where to find it').textContent = 'Not listed in the guides yet.';
+    box.appendChild(dl);
+  }
+
+  function findItems(q) {
+    q = norm(q.trim());
+    if (!q) return [];
+    var hits = [];
+    KEYS.forEach(function (k, i) {
+      var score = k.name === q ? 0 : k.name.indexOf(q) === 0 ? 1 : k.name.indexOf(q) !== -1 ? 2 : k.text.indexOf(q) !== -1 ? 3 : -1;
+      if (score >= 0) hits.push([score, i]);
+    });
+    hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return hits.map(function (h) { return DATA.items[h[1]]; });
+  }
+
+  var itemBox = document.getElementById('item-search');
+  var itemOut = document.getElementById('item-results');
+  function showItems(q) {
+    itemOut.innerHTML = '';
+    if (!DATA.items.length) { itemOut.appendChild(make('p', 'more', 'The item list could not load. Open the page once with internet, then it works offline too.')); return 0; }
+    var hits = findItems(q);
+    if (!q.trim()) return 0;
+    if (!hits.length) { itemOut.appendChild(make('p', 'more', 'No item with that name. Try a shorter word.')); return 0; }
+    var exact = norm(hits[0][0]) === norm(q.trim());
+    hits.slice(0, 30).forEach(function (it, i) {
+      var row = make('details', 'item'), sum = make('summary', '', it[0]), body = make('div');
+      sum.appendChild(make('small', '', it[1]));
+      if (it[6]) sum.appendChild(dlcTag());
+      sum.appendChild(heartButton(it[0]));
+      row.appendChild(sum);
+      row.appendChild(body);
+      function fill() { if (!body.firstChild) fillItem(body, it); }
+      row.addEventListener('toggle', fill);
+      if (i === 0 && (exact || hits.length < 4)) { fill(); row.open = true; }
+      itemOut.appendChild(row);
+    });
+    if (hits.length > 30) itemOut.appendChild(make('p', 'more', 'Showing 30 of ' + hits.length + '. Type a bit more to narrow it down.'));
+    return hits.length;
+  }
+  // ---------- shopping list ----------
+  // state.want: item -> how many Bao wants. state.got: material -> amount ticked off.
+  function makes(it) { return it[7] || 1; }
+  function heartButton(name) {
+    var b = make('button', 'heart');
+    b.type = 'button';
+    b.dataset.want = name;
+    paintHeart(b);
+    return b;
+  }
+  function paintHeart(b) {
+    var on = !!state.want[b.dataset.want];
+    b.textContent = on ? '♥' : '♡';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', (on ? 'Remove from shopping list: ' : 'Add to shopping list: ') + b.dataset.want);
+  }
+  function findItem(name) { return DATA.items.filter(function (it) { return it[0] === name; })[0]; }
+  function hint(name) {
+    var t = TURNS.filter(function (x) { return x[1] === name; })[0];
+    if (t) return 'From ' + t[0] + ' (' + t[2] + ')';
+    var it = findItem(name);
+    if (!it) return '';
+    if (it[4].length) return 'Craft it: ' + it[4].map(function (r) { return r[1] + ' × ' + r[0]; }).join(' + ') + (makes(it) > 1 ? ' makes ' + makes(it) : '');
+    return it[3].split(' · ').slice(0, 2).join(' · ');
+  }
+  function stepButton(sign, label, fn) {
+    var b = make('button', 'step', sign);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function renderList() {
+    var wants = Object.keys(state.want).map(findItem).filter(Boolean);
+    var wantList = document.getElementById('want-list'), needList = document.getElementById('need-list');
+    var need = {}, order = [];
+    function add(name, n) { if (!need[name]) { need[name] = 0; order.push(name); } need[name] += n; }
+    wantList.innerHTML = '';
+    needList.innerHTML = '';
+    wants.forEach(function (it) {
+      var name = it[0], qty = state.want[name], batch = makes(it), dish = DISH[name];
+      if (dish) {
+        dish[2].forEach(function (n) { add(n, qty); });
+        if (dish[6]) add('Anything you like', dish[6] * qty);
+      } else if (it[4].length) {
+        it[4].forEach(function (r) { add(r[0], Math.ceil(qty / batch) * (r[1] || 1)); });
+      } else add(name, qty);
+
+      function change(n) { return function () { if (n > 0) state.want[name] = n; else delete state.want[name]; save(); renderList(); }; }
+      var li = make('li', 'want'), label = make('span', 'name');
+      label.appendChild(itemButton(name));
+      li.appendChild(label);
+      var less = stepButton('−', 'Fewer ' + name, change(qty - batch));
+      less.disabled = qty <= batch;
+      li.appendChild(less);
+      li.appendChild(make('span', 'qty', String(qty)));
+      li.appendChild(stepButton('+', 'More ' + name, change(qty + batch)));
+      li.appendChild(stepButton('✕', 'Remove ' + name, change(0)));
+      if (batch > 1) li.appendChild(make('span', 'note', 'One craft makes ' + batch + '.'));
+      if (it[5]) li.appendChild(make('span', 'note', 'Recipe: ' + it[5]));
+      if (it[8]) li.appendChild(make('span', 'note', 'Guides disagree on this recipe, so check it in your game.'));
+      wantList.appendChild(li);
+    });
+
+    var left = 0;
+    order.forEach(function (name) {
+      var li = make('li', 'need'), label = make('label'), box = make('input'), txt = make('span');
+      box.type = 'checkbox';
+      box.checked = (state.got[name] || 0) >= need[name];   // needing more later unticks it
+      if (!box.checked) left++;
+      box.addEventListener('change', function () {
+        if (box.checked) state.got[name] = need[name]; else delete state.got[name];
+        save();
+        updateCount(box.checked ? -1 : 1);
+      });
+      txt.appendChild(make('strong', '', need[name] + ' × ' + anyDish(name)));
+      var h = hint(name);
+      if (h && !DISH[name]) txt.appendChild(make('small', '', h));
+      label.appendChild(box);
+      label.appendChild(txt);
+      li.appendChild(label);
+      if (findItem(name)) {
+        var info = itemButton(name, 'Info');
+        info.setAttribute('aria-label', 'Info: ' + name);
+        li.appendChild(info);
+      }
+      needList.appendChild(li);
+    });
+    // forget ticks for things no longer needed
+    Object.keys(state.got).forEach(function (n) { if (!need[n]) delete state.got[n]; });
+
+    function updateCount(d) {
+      left += d;
+      var total = order.length, p = document.getElementById('need-progress'), c = document.getElementById('tab-count');
+      p.innerHTML = '<b>' + (total - left) + '</b> of ' + total + ' collected' + (left ? '' : '. Time to craft! 🎉');
+      c.textContent = left;
+      c.hidden = !left;
+      c.setAttribute('aria-label', left + ' things left to collect');
+    }
+    updateCount(0);
+    document.getElementById('list-empty').hidden = !!wants.length;
+    document.getElementById('list-full').hidden = !wants.length;
+    document.querySelectorAll('.heart').forEach(paintHeart);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-want]');
+    if (!b) return;
+    e.preventDefault();   // do not open or close the item row
+    var name = b.dataset.want;
+    if (state.want[name]) delete state.want[name]; else state.want[name] = makes(findItem(name));
+    save();
+    renderList();
+  });
+  document.getElementById('list-clear').addEventListener('click', function () {
+    if (!confirm('Clear the whole shopping list?')) return;
+    state.want = {};
+    state.got = {};
+    save();
+    renderList();
+  });
+
+  itemBox.addEventListener('input', function () { showItems(itemBox.value); });
+
+  ['Wastepaper', 'Paper', 'Nonburnable garbage', 'Fluff', 'Cotton Spores', 'Twine', 'Lumber', 'Iron ingot', 'Pokémetal', 'Honey'].forEach(function (n) {
+    document.getElementById('item-chips').appendChild(itemButton(n));
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-item]');
+    if (!b) return;
+    var main = document.getElementById('search');
+    if (main.value) { main.value = ''; main.dispatchEvent(new Event('input')); }
+    var card = document.getElementById('items');
+    card.open = true;
+    itemBox.value = b.dataset.item;
+    showItems(b.dataset.item);
+    card.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // stacked rows: a name on top, then "label: text" lines. Easier to read on a phone than a wide table.
+  function rowList(rows) {
+    var ul = make('ul', 'rows');
+    rows.forEach(function (r) {
+      var li = make('li');
+      li.appendChild(r[0]);
+      r.slice(1).forEach(function (line) {
+        if (!line[1]) return;
+        var div = make('div', line[2] || '');
+        if (line[0]) div.appendChild(make('b', '', line[0] + ': '));
+        div.appendChild(document.createTextNode(line[1]));
+        li.appendChild(div);
+      });
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  // every material, grouped
+  var ITEM = {};
+  DATA.items.forEach(function (it) { ITEM[it[0]] = it; });
+  var MATS = document.getElementById('material-tables');
+  [
+    ['Wood & plants', ['Small log', 'Lumber', 'Sturdy stick', 'Leaf', 'Vine rope', 'Glowing mushrooms', 'Honey']],
+    ['Cloth & paper', ['Twine', 'Fluff', 'Wastepaper', 'Paper']],
+    ['Stone & building', ['Stone', 'Squishy clay', 'Brick', 'Limestone', 'Concrete', 'Glass', 'Nonburnable garbage']],
+    ['Metal & gems', ['Copper ore', 'Copper ingot', 'Iron ore', 'Iron ingot', 'Gold ore', 'Gold ingot', 'Pokémetal fragment', 'Pokémetal', 'Rare Pokémetal fragment', 'Rare Pokémetal', 'Crystal fragment', 'Tinkagear']],
+    ['Beach', ['Seashell', 'Sea glass fragments']],
+    ['Special', ['Stardust', 'Star Piece', 'Strange strings', 'Armor fragment', 'Cotton Spores']]
+  ].forEach(function (g) {
+    var rows = g[1].filter(function (n) { return ITEM[n]; }).map(function (n) {
+      var it = ITEM[n], where = it[3] || (it[4].length ? 'Workbench' : '');
+      if (DATA.litter[n]) where += (where ? ' · ' : '') + 'dropped by ' + DATA.litter[n].slice(0, 3).join(', ');
+      return [itemButton(n), ['', it[2]], ['Get it', where, 'who']];
+    });
+    if (!rows.length) return;
+    MATS.appendChild(make('h3', '', g[0]));
+    MATS.appendChild(rowList(rows));
+  });
+
+  // every dish, grouped
+  var DISHES = document.getElementById('dish-tables');
+  [['Salad', '🥗 Salads (Cutting Board)'], ['Soup', '🍲 Soups (Cooking Pot)'], ['Bread', '🍞 Breads (Bread Oven)'], ['Steak', '🍔 Hamburger steaks (Frying Pan)'], ['Smoothie', '🥤 Smoothies (Blender, powers up Surf)']].forEach(function (g) {
+    var rows = DATA.dishes.filter(function (d) { return d[1] === g[0]; }).map(function (d) {
+      var name = make('span');
+      name.appendChild(make('strong', '', d[0]));
+      if (d[5]) name.appendChild(dlcTag());
+      return [name, ['', d[2].map(anyDish).join(' + ') + (d[6] ? ' ' + filler(d[6]) : '')], ['Helper', d[3] && d[3] + ' Pokémon', 'who'], ['Flavour', d[4], 'who']];
+    });
+    if (!rows.length) return;
+    DISHES.appendChild(make('h3', '', g[1]));
+    DISHES.appendChild(rowList(rows));
+  });
+
+  // every skill and who has it
+  var SKILL_INFO = [
+    ['Build', 'Builds houses and buildings from kits.'],
+    ['Bulldoze', 'Knocks down, rebuilds or moves buildings.'],
+    ['Chop', 'Turns Small logs into Lumber, and slices watermelons.'],
+    ['Crush', 'Runs the Concrete mixer and crushes berries into paint.'],
+    ['Burn', 'Lights campfires and ovens, smelts ore, and bakes clay into Bricks.'],
+    ['Recycle', 'Turns Nonburnable garbage into Iron ore, and Wastepaper into Paper.'],
+    ['Litter', 'Drops free materials near its home. Happier Pokémon drop more. See what each one drops in Busy-bee setups.'],
+    ['Gather', 'Picks up items lying around and puts them in a Community Box.'],
+    ['Grow', 'Makes plants and crops grow a stage faster, once a day each.'],
+    ['Water', 'Uses a full Water basin to water nearby fields and plants.'],
+    ['Generate', 'Makes electricity for lights and machines.'],
+    ['Trade', 'Swaps items with you at a powered Cash register on a table. Items it likes are worth 50% more.'],
+    ['Search', 'Helps you find buried items.'],
+    ['Fly', 'Flies you to a Pokémon you are looking for.'],
+    ['Teleport', 'Instantly takes you to a Pokémon you are looking for.'],
+    ['Hype', 'Dances when music plays and cheers everyone up. Needed for the Rocky Ridges party.'],
+    ['Storage', 'Carries extra items for you.'],
+    ['Explode', 'Can be fired from a cannon to blast everything around it.'],
+    ['Collect', 'Swaps rare items for feathers and relics.'],
+    ['Gather Honey', 'Gives you furniture for Honey.'],
+    ['Rarify', 'Turns Star Pieces into Rare Pokémetal.'],
+    ['Engineer', 'Leads huge building projects and makes Tinkagears.'],
+    ['Party', 'Helps you cook for parties.'],
+    ['Paint', 'Recolours your furniture and items.'],
+    ['Appraise', 'Tells you what Lost Relics are.'],
+    ['DJ', 'Plays your music CDs.'],
+    ['Illuminate', 'Lights up the whole town.'],
+    ['Eat', 'Gives a daily bonus for food.'],
+    ['Dream Island', 'Flies you to Dream Islands.'],
+    ['Yawn', 'Tells you how humid it is. Also part of the Withered Wasteland story.'],
+    ['Transform', 'That\'s you! Powers up your moves.'],
+    ['Scrub', 'Cleans Grubby pearls into Shiny pearls.'],
+    ['Trendsetting', 'Shows accessories at the shop and rates your outfit photos.']
+  ];
+  var skillRows = SKILL_INFO.map(function (s) {
+    var who = (DATA.skills[s[0]] || []).map(function (m) { return m[0] + ['', '*', '†'][m[1]]; });
+    return [make('strong', '', s[0]), ['', s[1]], ['Who', who.join(', '), 'who']];
+  });
+  document.getElementById('skill-list').appendChild(rowList(skillRows));
+
   // ---------- daily reset at 5 AM ----------
   function dayKey() {
     var d = new Date(Date.now() - 5 * 3600 * 1000);
@@ -1275,6 +1944,33 @@
     document.getElementById('reset-note').textContent =
       (done === total ? 'All done for today! 🎉 ' : done + ' of ' + total + ' done. ') +
       'Resets in ' + (h ? h + 'h ' : '') + m + 'm (5 AM).';
+  }
+
+  // ---------- event countdown (dates are the phone's own date) ----------
+  // [name, first day, last day, what to do]
+  var EVENTS = [
+    ["Delibird's Gift Swap, Part 1", [2026, 12, 11], [2026, 12, 26], 'Swap White gift boxes from Dream Islands with Delibird.'],
+    ["Delibird's Gift Swap, Part 2", [2026, 12, 26], [2027, 1, 10], 'Swap Red gift boxes for New Year items.']
+  ];
+  function showEvents() {
+    var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    function days(d) { return Math.round((Date.UTC(d[0], d[1] - 1, d[2]) - today) / 86400000); }
+    function plural(n) { return n + (n === 1 ? ' day' : ' days'); }
+    var out = document.getElementById('event-now');
+    out.innerHTML = '';
+    EVENTS.forEach(function (ev) {
+      var start = days(ev[1]), end = days(ev[2]);
+      if (end < 0 || start > 3) return;
+      var when = start > 0 ? 'starts in ' + plural(start) : end === 0 ? 'last day today!' : start === 0 ? 'starts today!' : plural(end) + ' left';
+      var box = make('div', 'event-now');
+      box.appendChild(make('b', '', '🎁 ' + ev[0] + ': ' + when));
+      var line = make('div', '', ev[3] + ' ');
+      var a = make('a', '', 'See the event');
+      a.href = '#events';
+      line.appendChild(a);
+      box.appendChild(line);
+      out.appendChild(box);
+    });
   }
 
   // ---------- checkboxes ----------
@@ -1360,7 +2056,18 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
-    if (a) openTarget(a.getAttribute('href'));
+    if (!a) return;
+    // a search hides sections, so clear it before jumping to one
+    if (search.value) { search.value = ''; search.dispatchEvent(new Event('input')); }
+    openTarget(a.getAttribute('href'));
+  });
+
+  // ---------- the "More" menu ----------
+  var menu = document.getElementById('menu');
+  document.getElementById('menu-btn').addEventListener('click', function () { menu.showModal(); menu.scrollTop = 0; });
+  document.getElementById('menu-close').addEventListener('click', function () { menu.close(); });
+  menu.addEventListener('click', function (e) {
+    if (e.target === menu || e.target.closest('a')) menu.close();   // tapped outside, or picked a section
   });
   openTarget(location.hash);
 
@@ -1377,7 +2084,7 @@
   var search = document.getElementById('search');
   var openBefore = null;
   search.addEventListener('input', function () {
-    var q = search.value.trim().toLowerCase();
+    var q = norm(search.value.trim());
     var cards = document.querySelectorAll('details.card');
 
     if (!q) {
@@ -1385,6 +2092,7 @@
         d.hidden = false;
         if (openBefore) d.open = openBefore[i];
       });
+      if (openBefore) { itemBox.value = ''; showItems(''); }
       openBefore = null;
       document.querySelectorAll('[data-search-hidden]').forEach(function (el) {
         el.hidden = false;
@@ -1397,17 +2105,24 @@
     if (!openBefore) openBefore = Array.prototype.map.call(cards, function (d) { return d.open; });
 
     var shown = 0;
+    itemBox.value = search.value;
+    var itemHits = showItems(search.value);
     cards.forEach(function (d) {
-      var title = d.querySelector('summary').textContent.toLowerCase();
+      if (d.id === 'items') {
+        d.hidden = !itemHits;
+        if (itemHits) { d.open = true; shown++; }
+        return;
+      }
+      var title = norm(d.querySelector('summary').textContent);
       var titleHit = title.indexOf(q) !== -1;
       var any = titleHit;
 
       d.querySelectorAll('tbody tr, .body li, .area').forEach(function (row) {
-        var hit = row.textContent.toLowerCase().indexOf(q) !== -1;
+        var hit = norm(row.textContent).indexOf(q) !== -1;
         var parentRow = row.parentElement.closest('li');
-        var parentHit = parentRow && parentRow.textContent.toLowerCase().indexOf(q) !== -1 &&
+        var parentHit = parentRow && norm(parentRow.textContent).indexOf(q) !== -1 &&
           !Array.prototype.some.call(parentRow.querySelectorAll('li'), function (c) {
-            return c.textContent.toLowerCase().indexOf(q) !== -1;
+            return norm(c.textContent).indexOf(q) !== -1;
           });
         var show = titleHit || hit || parentHit;
         row.hidden = !show;
@@ -1416,7 +2131,7 @@
         if (hit) any = true;
       });
       d.querySelectorAll('.body p').forEach(function (p) {
-        if (p.textContent.toLowerCase().indexOf(q) !== -1) any = true;
+        if (norm(p.textContent).indexOf(q) !== -1) any = true;
       });
 
       d.hidden = !any;
@@ -1439,7 +2154,9 @@
   });
   updateProgress();
   renderFavs();
-  setInterval(checkDailyReset, 60000);
+  renderList();
+  showEvents();
+  setInterval(function () { checkDailyReset(); showEvents(); }, 60000);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
