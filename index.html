@@ -313,6 +313,22 @@
     .group > summary { cursor: pointer; padding: 0.7rem 0.9rem; font-weight: 600; }
     .group > summary small { color: var(--muted); font-weight: 400; }
     .group > ul { padding: 0 0.9rem 0.5rem; margin: 0; }
+
+    /* farm maps: one square = one block */
+    .plan-body { padding: 0 0.9rem 0.6rem; }
+    .plan { margin: 0.5rem 0 1rem; text-align: center; }
+    .plan-grid { display: grid; gap: 1px; padding: 6px; margin: 0 auto; background: var(--border); border-radius: 8px; }
+    .plan-grid i { aspect-ratio: 1; min-width: 0; border-radius: 3px; }
+    .plan figcaption { color: var(--muted); font-size: 0.85rem; margin: 0.4rem 0; }
+    .plan-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.8rem; font-size: 0.8rem; }
+    .plan-key span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .plan-key i { width: 14px; height: 14px; border-radius: 3px; }
+    .plan-src { color: var(--muted); font-size: 0.85rem; }
+    .c-1, .c-C { background: #c98a2b; } .c-2 { background: #4f9d57; } .c-3 { background: #c9524a; } .c-4 { background: #8c6fc0; }
+    .c-P, .c-S { background: #22303c; box-shadow: inset 0 0 0 2px #fff; }
+    .c-W { background: #4a9fe0; } .c-H { background: #1b4f8a; } .c-G { background: #e0528a; }
+    .c-B { background: #9a958e; } .c-T { background: #2f7a3e; } .c-E { background: #a5d08a; }
+    .c-R { background: #b9855a; } .c-D { background: #5f3d22; } .c-L { background: #f2c94c; } .c-X { background: #d9667e; }
     .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
     .filters input[type=search], .filters select {
       flex: 1 1 9rem;
@@ -1076,24 +1092,140 @@
         <li><strong>🪓 Lumber farm:</strong> Haxorus drops logs and chops them into lumber itself. Add any Gather Pokémon.</li>
         <li><strong>🍯 Honey farm:</strong> Combee + any Gather Pokémon. Bring 3 Honey to Vespiquen for a random piece of furniture, up to 4 times a day.</li>
         <li><strong>🥬 Farm corner:</strong> Venusaur + Bellsprout next to your crops. Both help crops grow, and they drop leaves and vine rope too.</li>
+        <li><strong>🛍️ Trading farm:</strong> Haxorus + any Gather Pokémon + a Trade Pokémon at a powered Cash register on a table. Turn 2 Lumber into 10 Wooden posts, which are worth 1,000 trade points. One Small log makes enough Lumber for 20 posts. You get the recipe after registering 80 Pokémon.</li>
+      </ul>
+
+      <h3>Make your farms work better</h3>
+      <ul>
+        <li><strong>Put the furnace inside a Burn Pokémon's home.</strong> Then it can smelt whenever it's at home.</li>
+        <li><strong>Share one box.</strong> Put a Community Box between two or three Litter homes, so one Gather Pokémon can look after them all.</li>
+        <li><strong>Have one Litter Pokémon in every area.</strong> It keeps dropping items near its home even when you can't see it around.</li>
+        <li><strong>Gather Pokémon that can also Trade:</strong> Gengar, Mismagius, Dusknoir and Dragapult can tidy up and run your shop.</li>
+        <li><strong>Try a fence.</strong> Some players fence in each farm so the Pokémon stay close to the box. They also keep toys out, because the Pokémon may play instead of work.</li>
+        <li><strong>Feed your workers.</strong> Hungry Pokémon stop working, so leave a picnic basket with berries nearby.</li>
+        <li><strong>Don't crowd one area.</strong> Players say only about 20 Pokémon show up in an area at once. If a worker is missing, put Honey on its habitat to call it back.</li>
+        <li><strong>Check the home's edges.</strong> Press the <strong>right stick</strong> to see how far a Pokémon's home reaches. Your Gather Pokémon's home should cover the box and the drops.</li>
       </ul>
 
       <h3>More free stuff</h3>
       <ul>
         <li><strong>Keep your Litter Pokémon happy.</strong> Happier ones drop more, so decorate their homes with things they like.</li>
-        <li><strong>Copy items with the 3D printer</strong> at a Pokémon Center. Take a photo of the item, choose the photo at the printer, and press <strong>Y</strong> for Reference mode. It costs 1 to 10 Pokémetal, or 1 to 5 Rare Pokémetal for special items.</li>
-        <li><strong>Get a free drink.</strong> A vending machine with power should give you one random drink a day.</li>
+        <li><strong>Copy items with the 3D printer</strong> at a Pokémon Center. While using the camera, press <strong>Y</strong> to switch to a reference photo, then take a photo of the item. Pick that photo at the printer. Most items cost 1 to 10 Pokémetal.</li>
+        <li><strong>Good things to copy:</strong> a Sprinkler (4 Pokémetal), a Vending machine (4 Pokémetal) or a full-grown berry tree (1 <em>Rare</em> Pokémetal). There is a Sprinkler to photograph near the Pokémon Center in Rocky Ridges.</li>
+        <li><strong>Make a drinks corner.</strong> Each vending machine with power gives one random drink a day, so three machines give three drinks. Take your drink before you move a machine, or you miss it that day. Drinks can also make hot springs, sea water, muddy water and lava.</li>
       </ul>
 
-      <h3>🌱 Self-watering crop farm</h3>
-      <ol>
-        <li>Dig a water hole at least <strong>2×2</strong> so it refills itself, and cover it with a plank.</li>
-        <li>Put a <strong>Sprinkler</strong> on top. It waters a diamond shape of soil around it, up to 5 blocks out.</li>
-        <li>Till a diamond of soil around the sprinkler and plant your crops. Square fields leave the corners dry.</li>
+      <h3>📐 Farms to copy, block by block</h3>
+      <p>Each small map shows the farm <strong>from above</strong>, and one square is one block. Tap a farm to open it. They go from easiest to hardest.</p>
+
+      <details class="group">
+        <summary>💧 Sprinkler farm <small>· 60 crops, 11 × 11 blocks, easy</small></summary>
+        <div class="plan-body">
+          <p><strong>You need:</strong> 1 Sprinkler, 1 Fresh Water, 1 Bridge plank or Grate flooring, 60 seeds (15 each of 4 crops).</p>
+          <figure class="plan">
+            <div class="plan-grid" role="img" aria-label="Diamond of 60 crops with a Sprinkler in the middle, 5 blocks out on every side" data-map=".....4...../....344..../...33444.../..3334444../.333344444./33333P11111/.222221111./..2222111../...22211.../....221..../.....2....."></div>
+            <figcaption>The Sprinkler reaches 5 blocks left, 5 right, 5 up and 5 down.</figcaption>
+            <div class="plan-key"><span><i class="c-P"></i>Sprinkler</span><span><i class="c-1"></i>Crop 1</span><span><i class="c-2"></i>Crop 2</span><span><i class="c-3"></i>Crop 3</span><span><i class="c-4"></i>Crop 4</span></div>
+          </figure>
+          <ol>
+            <li>Dig <strong>1 hole, 1 block deep</strong>, in the middle. Pour in the water.</li>
+            <li>Cover the hole with the plank or grate, and put the Sprinkler on top.</li>
+            <li>From the Sprinkler, count <strong>5 blocks left, right, up and down</strong>. Those are the four tips of the diamond.</li>
+            <li>Fill it in. From top to bottom, the rows are <strong>1, 3, 5, 7, 9, 11, 9, 7, 5, 3, 1</strong> blocks wide.</li>
+            <li>Wait until the soil is wet, then till it and plant 15 of each crop.</li>
+          </ol>
+          <p><strong>Prefer a rectangle?</strong> Make it <strong>7 wide × 5 long</strong> with the Sprinkler in the middle (3 blocks left and right, 2 up and down). Every corner still gets water, and it holds 34 crops.</p>
+          <figure class="plan">
+            <div class="plan-grid" role="img" aria-label="Rectangle 7 blocks wide and 5 long with a Sprinkler in the middle" data-map="1112222/1112222/111P222/3334444/3334444"></div>
+            <figcaption>The 7 × 5 rectangle.</figcaption>
+            <div class="plan-key"><span><i class="c-P"></i>Sprinkler</span><span><i class="c-1"></i>Crop 1</span><span><i class="c-2"></i>Crop 2</span><span><i class="c-3"></i>Crop 3</span><span><i class="c-4"></i>Crop 4</span></div>
+          </figure>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary>🏠 Tidy Litter house <small>· all drops land on one side, easy</small></summary>
+        <div class="plan-body">
+          <p><strong>You need:</strong> a house kit (a Stone hut fits any Pokémon), 1 Community Box, some blocks, and a Gather Pokémon living nearby.</p>
+          <figure class="plan">
+            <div class="plan-grid" role="img" aria-label="House with blocks on three sides, drops landing in front of the door, and a Community Box in front" data-map="BBBBB/BRRRB/BRRRB/BRDRB/.LLL./..X.."></div>
+            <figcaption>Example: blocks on 3 sides, so drops land by the door. Your house may be a different size.</figcaption>
+            <div class="plan-key"><span><i class="c-R"></i>House</span><span><i class="c-D"></i>Door</span><span><i class="c-B"></i>Blocks</span><span><i class="c-L"></i>Drops land here</span><span><i class="c-X"></i>Community Box</span></div>
+          </figure>
+          <ol>
+            <li>Place the house and move a Litter Pokémon in.</li>
+            <li>Put blocks right against the <strong>left, right and back</strong>. Leave only the door side open.</li>
+            <li>Leave <strong>1 empty row</strong> in front of the door for the drops, then put the Community Box in front of it.</li>
+            <li>Collect about every <strong>3 hours</strong>. After that the ground is full, and no more drops appear until some are picked up.</li>
+          </ol>
+          <p><strong>Bigger version:</strong> a room of <strong>9 × 9 blocks</strong> with a wide gate fits up to 4 Pokémon, 3 pieces of furniture and 1 Community Box.</p>
+          <p><strong>Iron farm:</strong> Glimmet and Glimmora can fly, so give their pen walls <strong>and a roof</strong>. Build the furnace and the box into the wall, so you can reach them from outside.</p>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary>🥔 Push-button crop farm <small>· 20 crops, 5 × 15 blocks, hard</small></summary>
+        <div class="plan-body">
+          <p>Smooth Rocks dry the soil, so the crops pop out by themselves. Then water carries them to you. It works for <strong>potatoes, beans and tomatoes</strong>, but not wheat.</p>
+          <p><strong>You need:</strong> 2 Mini floodgates, 1 Wall switch, up to 20 Smooth Rocks (fewer works, but slower), 1 Fresh Water, 1 Moomoo Milk Coffee (it makes muddy water), and about 99 blocks.</p>
+          <figure class="plan">
+            <div class="plan-grid" role="img" aria-label="Two crop rows 10 blocks long with a water channel between them, a water tank at the top and a catch hole at the bottom" data-map=".BBB./.BWB./.BGB./BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BCWCB/BBHBB/.BBB."></div>
+            <figcaption>Bottom layer. The tank is at the top and the catch hole is at the bottom.</figcaption>
+            <div class="plan-key"><span><i class="c-C"></i>Crop, Smooth Rock below</span><span><i class="c-W"></i>Water</span><span><i class="c-G"></i>Mini floodgate</span><span><i class="c-H"></i>Catch hole</span><span><i class="c-B"></i>Blocks or windows</span></div>
+          </figure>
+          <ol>
+            <li><strong>Rows:</strong> make 2 rows of soil, each <strong>1 wide × 10 long</strong>, with <strong>1 empty block</strong> between them.</li>
+            <li><strong>Channel:</strong> dig the middle <strong>1 block deep</strong> for all 10 blocks. Dig out the block under each soil block too, and put a Smooth Rock there. Then line the channel floor with blocks.</li>
+            <li><strong>Catch hole:</strong> dig a hole at one end of the channel. Your crops will land here.</li>
+            <li><strong>Clean water tank:</strong> at the other end, build a block <strong>3 × 3 and 2 high</strong>. Knock out the centre and the piece facing the channel, so it looks like a U. Put a Mini floodgate in the gap and Fresh Water in the centre.</li>
+            <li>Open the gate so the soil gets wet. Till it and plant your crops.</li>
+            <li><strong>Muddy water tank:</strong> build <strong>2 more layers</strong> of 3 × 3 on top, with the same U shape in the top layer. Put the second gate in that gap and muddy water in the centre.</li>
+            <li><strong>Mud bridge:</strong> from the top gate, build a bridge <strong>1 block wide</strong> above the channel, all the way along the farm. Leave it open on both sides, so the mud falls onto the crops.</li>
+            <li><strong>Walls:</strong> close both long sides and the end, up to the height of the mud bridge. Windows let you see when the crops are ready.</li>
+            <li><strong>Switch:</strong> put the Wall switch near both gates. Start with the clean water <strong>open</strong> and the mud <strong>closed</strong>.</li>
+          </ol>
+          <p><strong>To harvest:</strong> push the switch and wait until crops stop dropping. Push it again, and the clean water carries them to the catch hole.</p>
+          <p><strong>Want more?</strong> Build a second one beside it. Don't make it longer, because the water stops flowing if it goes too far.</p>
+          <p class="plan-src">Watch it being built: <a href="https://www.youtube.com/watch?v=AR4QO1YHrGk" target="_blank" rel="noopener">Jaysteon</a></p>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary>🍒 Push-button berry farm <small>· 30 trees, 15 × 17 blocks, hard</small></summary>
+        <div class="plan-body">
+          <p>This works the same way, and gives about <strong>15 of each berry</strong> per push.</p>
+          <p><strong>You need:</strong> 60 grass or soil blocks, about 105 wall blocks, about 90 floor blocks, 30 berry trees (5 of each kind), at least 8 Smooth Rocks, 2 Mini floodgates, 1 Wall switch and 2 Fresh Water.</p>
+          <figure class="plan">
+            <div class="plan-grid" role="img" aria-label="Square of 15 by 15 blocks with 6 rows of trees, water between the rows, two water tanks at the top and a catch ditch at the bottom" data-map="....BBBBBBB..../....BWBBBWB..../BBBBBGBSBGBBBBB/BWWWWWWWWWWWWWB/BWTWTWTWTWTWTWB/BWEWEWEWEWEWEWB/BWTWTWTWTWTWTWB/BWEWEWEWEWEWEWB/BWTWTWTWTWTWTWB/BWEWEWEWEWEWEWB/BWTWTWTWTWTWTWB/BWEWEWEWEWEWEWB/BWTWTWTWTWTWTWB/BWEWEWEWEWEWEWB/BHEHEHEHEHEHEHB/BHHHHHHHHHHHHHB/BBBBBBBBBBBBBBB"></div>
+            <figcaption>The water tanks are at the back (top). Berries float to the ditch at the front (bottom).</figcaption>
+            <div class="plan-key"><span><i class="c-T"></i>Berry tree</span><span><i class="c-E"></i>Grass, no tree</span><span><i class="c-W"></i>Water</span><span><i class="c-G"></i>Mini floodgate</span><span><i class="c-S"></i>Wall switch</span><span><i class="c-H"></i>Catch ditch</span><span><i class="c-B"></i>Blocks</span></div>
+          </figure>
+          <ol>
+            <li><strong>Outside wall:</strong> build a square <strong>15 × 15 blocks</strong>, 1 block high. That leaves 13 × 13 inside.</li>
+            <li><strong>Floor:</strong> use stone or any plain floor inside. Weeds grow on grass and block the water.</li>
+            <li><strong>Tree rows:</strong> lay <strong>6 rows</strong> of grass blocks, each <strong>1 wide, 10 long and 1 high</strong>. Leave <strong>1 empty block</strong> between rows and beside the walls. Leave 1 empty line at the back and 2 at the front.</li>
+            <li><strong>Catch ditch:</strong> at the front, dig the line along the wall <strong>1 block deep</strong>. Also dig the last block of every gap, so the water runs down into it.</li>
+            <li><strong>Water tanks:</strong> in the middle of the back wall, build a platform <strong>7 wide × 3 deep</strong>. On top, make a small tank on the left and one on the right, each <strong>1 block wide</strong>. Put a Mini floodgate at the front of each tank, facing the trees.</li>
+            <li>Put the Wall switch on a block between the two tanks, and pour Fresh Water into both.</li>
+            <li><strong>Test it:</strong> open the gates. Water should run down <strong>all 7 gaps</strong> to the front. Fix any dry gap before you plant.</li>
+            <li><strong>Trees:</strong> plant <strong>5 in each row</strong>. Start at the back and skip 1 block between trees.</li>
+            <li><strong>Smooth Rocks:</strong> in every second row, put one near the front and one near the back. Put the others anywhere under the rows.</li>
+          </ol>
+          <p><strong>To harvest:</strong> push the switch to stop the water. In about 30 seconds to 1 minute the trees dry up and drop their berries. Push it again, and the berries float to the front while the trees come back to life.</p>
+          <p class="plan-src">Watch it being built: <a href="https://www.youtube.com/watch?v=Hc8jNQ3rfog" target="_blank" rel="noopener">MSensei</a> (the water tanks start at 6:25)</p>
+        </div>
+      </details>
+
+      <div class="tip"><strong>Before you build with Smooth Rocks:</strong> each one dries everything up to 5 blocks away, so keep them far from your other crops and habitats. Rain makes the soil wet again, so add a roof. Smooth Rocks come from Gimmighoul or Gholdengo trades, and you can copy them for 2 Rare Pokémetal each. The shop in Bleak Beach sells Mini floodgates from Lv. 5.</div>
+
+      <h3>🌱 Crop farm tips</h3>
+      <ul>
         <li>Keep a <strong>Grow</strong> Pokémon (Bulbasaur, Rowlet, Oddish) living next to the farm to speed things up.</li>
         <li>No sprinkler yet? A <strong>Water</strong> Pokémon living near a full water basin waters nearby crops for you.</li>
-      </ol>
-      <div class="tip"><strong>About berries:</strong> no Pokémon shakes the trees for you, so berries are still a quick A-press each. Plant all your berry trees in one spot near home so collecting them takes seconds.</div>
+        <li><strong>Easiest way:</strong> plant crops right beside water. That soil stays wet by itself. Dig a channel <strong>1 block wide and 1 block deep</strong> between two rows, fill it with water, and cover it with planks so you can walk on it.</li>
+        <li><strong>Pick a whole field at once:</strong> eat bread, charge up Cut, then hold <strong>Y</strong> to suck up all the crops. Pokémon help crops grow, but they don't pick them for you. Only the push-button farm above does that.</li>
+      </ul>
+      <div class="tip"><strong>About berries:</strong> no Pokémon shakes the trees for you. Plant all your berry trees in one spot near home, so collecting them takes seconds. Or build the push-button berry farm above.</div>
     </div>
   </details>
 
@@ -1605,6 +1737,14 @@
   if (!DATA.pokemon.length) document.getElementById('poke-groups').textContent = 'The Pokémon list could not load. Open the page once with internet, then it works offline too.';
 
   // pictures next to names in the text
+  // ---------- farm maps ----------
+  document.querySelectorAll('.plan-grid').forEach(function (g) {
+    var rows = g.dataset.map.split('/');
+    g.style.gridTemplateColumns = 'repeat(' + rows[0].length + ', 1fr)';
+    g.style.maxWidth = rows[0].length * 20 + 12 + 'px';
+    rows.join('').split('').forEach(function (c) { g.appendChild(make('i', c === '.' ? '' : 'c-' + c)); });
+  });
+
   document.querySelectorAll('.pk[data-dex]').forEach(function (el) {
     el.insertBefore(sprite(el.dataset.dex), el.firstChild);
   });
@@ -2266,6 +2406,13 @@
 
       d.querySelectorAll('.group').forEach(function (g) {
         var hit = Array.prototype.some.call(g.querySelectorAll('li'), function (li) { return !li.hidden; });
+        if (g.querySelector('.plan-body')) {   // a farm plan: show all its steps or none
+          hit = titleHit || norm(g.textContent).indexOf(q) !== -1;
+          if (hit) {
+            any = true;
+            g.querySelectorAll('li').forEach(function (li) { li.hidden = false; li.removeAttribute('data-search-hidden'); });
+          }
+        }
         g.hidden = !hit;
         g.open = hit && !titleHit;
       });
