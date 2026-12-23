@@ -57,6 +57,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden], .f-hide { display: none !important; }
     html { scroll-padding-top: 84px; }
 
     body {
@@ -306,6 +307,28 @@
     .poke-list .txt { line-height: 1.3; }
     .poke-list .txt small { display: block; color: var(--muted); font-size: 0.82rem; }
     .poke-list input:checked ~ .txt b { color: var(--muted); text-decoration: line-through; }
+    .poke-list .txt .way + .way::before { content: "or "; font-weight: 600; }
+    .poke-list li.flash { background: var(--gold-soft); }
+    .group { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.6rem; }
+    .group > summary { cursor: pointer; padding: 0.7rem 0.9rem; font-weight: 600; }
+    .group > summary small { color: var(--muted); font-weight: 400; }
+    .group > ul { padding: 0 0.9rem 0.5rem; margin: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .filters input[type=search], .filters select {
+      flex: 1 1 9rem;
+      min-width: 0;
+      min-height: 44px;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .filters label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; }
+    .filters input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--accent); }
+    .mon { font: inherit; color: var(--accent); background: none; border: none; padding: 0.1rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
     .skills { display: inline; }
     .fav .skills { display: block; margin-top: 0.2rem; }
     .skill {
@@ -509,7 +532,7 @@
         <div class="must"><strong>Must-haves</strong>
           <ul>
             <li><span class="pk" data-dex="7">Squirtle</span> → Water Gun, <span class="pk" data-dex="1">Bulbasaur</span> → Leafage, <span class="pk" data-dex="123">Scyther</span> → Cut, <span class="pk" data-dex="107">Hitmonchan</span> → Rock Smash, <span class="pk" data-dex="529">Drilbur</span> → Rototiller (and free Bean Seeds)</li>
-            <li><span class="pk" data-dex="532">Timburr</span> or <span class="pk" data-dex="66">Machop</span> as builders (4 tall grass + 1 big boulder)</li>
+            <li><span class="pk" data-dex="532">Timburr</span> as a builder (4 tall grass + 1 big boulder)</li>
             <li><span class="pk" data-dex="79">Slowpoke</span> for the story (4 tall grass + 2 ocean water)</li>
             <li><span class="pk" data-dex="4">Charmander</span> to light fires and ovens</li>
           </ul>
@@ -587,13 +610,14 @@
     <summary><h2>📋 Pokémon checklist</h2></summary>
     <div class="body">
       <div class="progress" id="poke-progress"></div>
-      <p>Tick them off as you find them. Tap ☆ to add one to <a href="#favs">Bao's favourites</a>.</p>
-      <h3>Story &amp; helpers</h3>
-      <ul class="poke-list" id="poke-story"></ul>
-      <h3>Legendaries</h3>
-      <ul class="poke-list" id="poke-legend"></ul>
-      <h3>Cute extras</h3>
-      <ul class="poke-list" id="poke-extra"></ul>
+      <p>Every Pokémon in the game, what it can do and what to build to attract it. Tick them off as you find them. Tap ☆ to add one to <a href="#favs">Bao's favourites</a>.</p>
+      <div class="filters">
+        <input id="poke-search" type="search" placeholder="Name" autocomplete="off" aria-label="Find a Pokémon">
+        <select id="poke-skill" aria-label="Show one skill"><option value="">Any skill</option></select>
+        <label><input type="checkbox" id="poke-todo"> Only ones I haven't found</label>
+      </div>
+      <p class="more f-hide" id="poke-none">No Pokémon match. Try a shorter name or another skill.</p>
+      <div id="poke-groups"></div>
     </div>
   </details>
 
@@ -737,23 +761,24 @@
     <div class="body">
       <p>Put certain things near each other, such as grass, flowers, trees or water, and Pokémon will come to live there. They don't need to be placed exactly. A sparkle means it worked. You can see every recipe you've found in the <strong>Habitat Dex</strong> in your Pokédex.</p>
 
+      <p>Here are good ones to start with. <a href="#collect">The checklist</a> has every Pokémon.</p>
       <h3>Withered Wasteland</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Make this</th><th>To attract</th></tr></thead>
           <tbody>
-            <tr><td>4 tall grass</td><td>Bulbasaur, Squirtle, Charmander, Oddish, Geodude</td></tr>
-            <tr><td>4 tall grass + 1 big tree</td><td>Scyther, Bellsprout, Skwovet, Pinsir</td></tr>
-            <tr><td>4 tall grass + 1 big boulder</td><td>Machop, Timburr</td></tr>
-            <tr><td>4 tall grass + 2 water</td><td>Squirtle, Wartortle, Cramorant</td></tr>
+            <tr><td>4 tall grass</td><td>Bulbasaur, Squirtle, Charmander, Oddish. Geodude (only in Palette Town)</td></tr>
+            <tr><td>4 tall grass + 1 big tree</td><td>Scyther, Bellsprout, Pinsir. Skwovet (only in Palette Town)</td></tr>
+            <tr><td>4 tall grass + 1 big boulder</td><td>Timburr. Machop (only in Palette Town)</td></tr>
+            <tr><td>4 tall grass + 2 water</td><td>Squirtle, Wartortle. Cramorant (only in Palette Town)</td></tr>
             <tr><td>4 tall grass + 2 ocean water</td><td>Slowpoke</td></tr>
             <tr><td>4 tall grass up high</td><td>Pidgey, Hoothoot</td></tr>
             <tr><td>4 tall grass + 1 light</td><td>Venonat</td></tr>
             <tr><td>4 wildflowers</td><td>Eevee, Combee, Pidgey</td></tr>
             <tr><td>8 wildflowers</td><td>Vespiquen, Ivysaur</td></tr>
             <tr><td>4 wildflowers + 1 gravestone</td><td>Cubone</td></tr>
-            <tr><td>8 vegetable plots</td><td>Drilbur, Rowlet</td></tr>
-            <tr><td>2 seats + 1 table + 1 picnic basket <small>(some guides say this one works in Palette Town)</small></td><td>Pikachu, Pichu</td></tr>
+            <tr><td>8 vegetable plots</td><td>Drilbur. Rowlet (only in Palette Town)</td></tr>
+            <tr><td>2 seats + 1 table + 1 picnic basket</td><td>Pichu. Pikachu (only in Palette Town)</td></tr>
           </tbody>
         </table>
       </div>
@@ -769,7 +794,7 @@
             <tr><td>Wooden birdhouse + table + plated food</td><td>Torchic</td></tr>
             <tr><td>Big palm tree + seat + plated food + lit campfire</td><td>Torchic, Growlithe</td></tr>
             <tr><td>Seat + table + menu board + plated food</td><td>Pawmi, Pawmo</td></tr>
-            <tr><td>Waste bin + sign + garbage bags</td><td>Trubbish, Koffing</td></tr>
+            <tr><td>Waste bin + sign + garbage bags</td><td>Trubbish. Koffing (only in Palette Town)</td></tr>
           </tbody>
         </table>
       </div>
@@ -801,6 +826,9 @@
       </div>
 
       <div class="tip"><strong>Tip:</strong> A habitat only holds one Pokémon at a time. Once you've made friends with it, move it into a house so a new Pokémon can show up there. Rare Pokémon can take a while, so check back the next day.</div>
+      <h3>Every habitat</h3>
+      <p>They work in any area unless it says "only in". Tap a Pokémon to see it in the checklist.</p>
+      <div id="habitat-groups"></div>
     </div>
   </details>
 
@@ -886,7 +914,7 @@
     <summary><h2>🏡 Homes</h2></summary>
     <div class="body">
       <ul>
-        <li><strong>Building kits</strong> are sold in the PC Shop inside any Pokémon Center. Place the kit, add the materials it needs, and have a <strong>Build</strong> Pokémon (like Machop or Timburr) build it.</li>
+        <li><strong>Building kits</strong> are sold in the PC Shop inside any Pokémon Center. Place the kit, add the materials it needs, and have a <strong>Build</strong> Pokémon (like Timburr) build it.</li>
         <li>You can also build your own house: walls at least 2 blocks high, a door, and at least 3 pieces of furniture. Up to 4 Pokémon can share a house.</li>
       </ul>
       <p>To see what each Pokémon is good at, check <a href="#skills">Pokémon skills explained</a>.</p>
@@ -973,10 +1001,11 @@
   <details class="card" id="skills">
     <summary><h2>🏷️ Pokémon skills explained</h2></summary>
     <div class="body">
-      <p>Every Pokémon has one or two <strong>skills</strong> (the game calls them "specialties"). You can see them in the Pokédex under <strong>"Specialties and Likes"</strong>, and on each Pokémon in the <a href="#collect">checklist</a>. Skills can't be changed.</p>
-      <p>Here is every skill and <strong>every Pokémon that has it</strong>:</p>
+      <p>Almost every Pokémon has one or two <strong>skills</strong> (the game calls them "specialties"). You can see them in the Pokédex under <strong>"Specialties and Likes"</strong>, and on each Pokémon in the <a href="#collect">checklist</a>. Skills can't be changed.</p>
+      <p>Here is every skill and <strong>every Pokémon that has it</strong>. Tap a name to see where to find it.</p>
       <div id="skill-list"></div>
       <p class="more">* needs the Expansion Pass &nbsp; † from a special event</p>
+      <p class="more">Magikarp, Kyogre, Lugia and Ho-Oh have no helper skill.</p>
     </div>
   </details>
 
@@ -1261,10 +1290,10 @@
             <tr><td>Pikachu</td><td>Ocean</td><td>Twine, Sea Glass, Seashells</td><td>Raikou</td></tr>
             <tr><td>Clefairy</td><td>Rock Peak</td><td>Copper Ore, Limestone, Cave Mushrooms</td><td>None</td></tr>
             <tr><td>Arcanine</td><td>Volcanic</td><td>Iron &amp; Gold Ore, Glowing Stone</td><td>Entei</td></tr>
-            <tr><td>Dragonite</td><td>Sky</td><td>Wastepaper, Pokémetal, Crystals</td><td>None</td></tr>
-            <tr><td>Starmie <span class="dlc">DLC</span></td><td>–</td><td>Sea Grapes, Small Coral, Grubby Pearls</td><td>–</td></tr>
-            <tr><td>Butterfree <span class="dlc">DLC</span></td><td>–</td><td>Lovely Flowers, Ribbon, Stylish Relics</td><td>–</td></tr>
-            <tr><td>Ditto / Substitute</td><td>Random</td><td>A bit of everything</td><td>Ditto Doll: Entei, Suicune or Mewtwo</td></tr>
+            <tr><td>Dragonite</td><td>Sky</td><td>Wastepaper, Pokémetal, Crystals</td><td>Mewtwo</td></tr>
+            <tr><td>Starmie <span class="dlc">DLC</span></td><td>–</td><td>Sea Grapes, Small Coral, Grubby Pearls</td><td>Phione</td></tr>
+            <tr><td>Butterfree <span class="dlc">DLC</span></td><td>–</td><td>Lovely Flowers, Ribbon, Stylish Relics</td><td>Cresselia</td></tr>
+            <tr><td>Ditto / Substitute</td><td>Random</td><td>A bit of everything</td><td>Depends which island you land on</td></tr>
           </tbody>
         </table>
       </div>
@@ -1401,7 +1430,7 @@
 
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function () {
   var SPRITE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
@@ -1423,70 +1452,46 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  // ---------- Pokémon data ----------
-  // [id, dex number, name, skills, where / what it's for]
-  var POKEMON = {
-    story: [
-      ['squirtle', 7, 'Squirtle', 'Water', 'Teaches Water Gun · 4 tall grass'],
-      ['bulbasaur', 1, 'Bulbasaur', 'Grow', 'Teaches Leafage · 4 tall grass'],
-      ['charmander', 4, 'Charmander', 'Burn', 'Lights fires & ovens · 4 tall grass'],
-      ['scyther', 123, 'Scyther', 'Chop', 'Teaches Cut · 4 tall grass + big tree'],
-      ['hitmonchan', 107, 'Hitmonchan', 'Trade', 'Teaches Rock Smash · Withered Wasteland'],
-      ['drilbur', 529, 'Drilbur', 'Search', 'Teaches Rototiller · eastern Withered Wasteland'],
-      ['timburr', 532, 'Timburr', 'Build', 'Builder · 4 tall grass + big boulder'],
-      ['machop', 66, 'Machop', 'Build, Gather', 'Builder & collector · 4 tall grass + big boulder'],
-      ['slowpoke', 79, 'Slowpoke', 'Water, Yawn', 'Story · 4 tall grass + 2 ocean water'],
-      ['geodude', 74, 'Geodude', 'Crush', 'Breaks rocks into stone & ore · 4 tall grass'],
-      ['magikarp', 129, 'Magikarp', '', 'Teaches Jump · Withered Wasteland'],
-      ['pikachu', 25, 'Pikachu', 'Generate', 'Electricity · 2 seats + table + picnic basket'],
-      ['drifloon', 425, 'Drifloon', 'Dream Island', 'Flies you to Dream Islands · 3 lit campfires, west beach'],
-      ['lapras', 131, 'Lapras', 'Water', 'Teaches Surf · palm tree + 4 hedges + 2 ocean water'],
-      ['zorua', 570, 'Zorua', 'Trade', 'Teaches Camouflage · 4 seashore flowers'],
-      ['pawmi', 921, 'Pawmi', 'Generate', 'Electricity · 4 seashore flowers'],
-      ['torchic', 255, 'Torchic', 'Burn', 'Story · birdhouse + table + plated food'],
-      ['piplup', 393, 'Piplup', 'Water', 'Story · 4 yellow tall grass + 2 water'],
-      ['trubbish', 568, 'Trubbish', 'Recycle', 'Rubbish → iron & paper · waste bin + sign + garbage bags'],
-      ['scorbunny', 813, 'Scorbunny', 'Burn', 'Story · 4 red tall grass'],
-      ['machoke', 67, 'Machoke', 'Build, Gather', 'Teaches Strength · 4 red tall grass + 2 sandbags'],
-      ['graveler', 75, 'Graveler', 'Crush', 'Teaches Rollout · 4 moss + mossy boulder'],
-      ['ludicolo', 272, 'Ludicolo', 'Water, Hype', 'Party helper · 4 duckweed + 2 water'],
-      ['dente', 820, 'Chef Dente', 'Party', 'Unlocks cooking · rescue him in Rocky Ridges'],
-      ['froakie', 656, 'Froakie', 'Water', 'Skylands · 4 pink tall grass + 2 water'],
-      ['dragonite', 149, 'Dragonite', 'Water, Fly', 'Teaches Glide · canoe + 2 duckweed + 2 water, up high'],
-      ['gyarados', 130, 'Gyarados', 'Water', 'Teaches Waterfall · Sparkling Skylands'],
-      ['gulpin', 316, 'Gulpin', 'Storage', 'Portable storage when it follows you']
-    ],
-    legend: [
-      ['kyogre', 382, 'Kyogre', '', 'Story · end of Withered Wasteland'],
-      ['raikou', 243, 'Raikou', 'Generate', 'Meet in Bleak Beach story, befriend on Pikachu Doll island'],
-      ['volcanion', 721, 'Volcanion', 'Burn', 'Story · end of Rocky Ridges'],
-      ['mewtwo', 150, 'Mewtwo', 'Teleport', 'Skylands rooftop, then Ditto Doll island'],
-      ['suicune', 245, 'Suicune', 'Water', 'Eevee Doll island (rare)'],
-      ['entei', 244, 'Entei', 'Burn', 'Arcanine Doll island (rare)']
-    ],
-    extra: [
-      ['eevee', 133, 'Eevee', 'Trade', '4 wildflowers'],
-      ['pichu', 172, 'Pichu', 'Generate', '2 seats + table + picnic basket'],
-      ['oddish', 43, 'Oddish', 'Grow', '4 tall grass'],
-      ['rowlet', 722, 'Rowlet', 'Grow', '8 vegetable plots'],
-      ['cubone', 104, 'Cubone', 'Build', '4 wildflowers + gravestone'],
-      ['skwovet', 819, 'Skwovet', 'Search, Hype', '4 tall grass + big tree'],
-      ['combee', 415, 'Combee', 'Litter (Honey)', '4 wildflowers'],
-      ['azurill', 298, 'Azurill', 'Water, Hype', '4 yellow tall grass + 2 water'],
-      ['marill', 183, 'Marill', 'Water, Hype', '4 yellow tall grass + 2 water (rarer)'],
-      ['growlithe', 58, 'Growlithe', 'Burn, Search', 'palm tree + seat + plated food + lit campfire'],
-      ['riolu', 447, 'Riolu', 'Build', '4 red tall grass'],
-      ['lucario', 448, 'Lucario', 'Build', 'punching bag + table + CD player'],
-      ['venonat', 48, 'Venonat', 'Search', '4 tall grass + a light'],
-      ['hoothoot', 163, 'Hoothoot', 'Fly, Trade', '4 tall grass, up high'],
-      ['pidgey', 16, 'Pidgey', 'Fly, Search', '4 tall grass up high, or 4 wildflowers'],
-      ['rookidee', 821, 'Rookidee', 'Chop', '4 Skyland flowers'],
-      ['charizard', 6, 'Charizard', 'Burn, Fly', '4 tall grass (very rare)'],
-      ['venusaur', 3, 'Venusaur', 'Grow, Litter (Leaf)', '8 wildflowers (very rare)'],
-      ['blastoise', 9, 'Blastoise', 'Water, Trade', '4 tall grass + 2 water (very rare)'],
-      ['slowking', 199, 'Slowking', 'Water, Teleport', '4 tall grass + 2 ocean water (very rare)']
-    ]
+  // ---------- data from data.js ----------
+  var DATA = window.POKOPIA || { items: [], dishes: [], habitats: [], pokemon: [], litter: {}, flavours: {} };
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); }
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // ---------- Pokémon checklist ----------
+  // Everything about a Pokémon comes from DATA.pokemon. These two lists only pick who goes on top.
+  var STORY = {
+    'Squirtle': 'Teaches Water Gun', 'Bulbasaur': 'Teaches Leafage', 'Charmander': 'Lights fires and ovens',
+    'Scyther': 'Teaches Cut', 'Hitmonchan': 'Teaches Rock Smash', 'Drilbur': 'Teaches Rototiller', 'Timburr': 'Your first builder',
+    'Slowpoke': 'Needed for the Withered Wasteland story', 'Magikarp': 'Teaches Jump',
+    'Drifloon': 'Flies you to Dream Islands. Put the campfires on the west beach and light them',
+    'Lapras': 'Teaches Surf', 'Zorua': 'Teaches Camouflage', 'Pawmi': 'Electricity for the Bleak Beach story',
+    'Torchic': 'Runs the furnace in the Bleak Beach story', 'Piplup': 'Turns the waterwheel in the Bleak Beach story',
+    'Trubbish': 'Turns rubbish into iron and paper', 'Scorbunny': 'Rocky Ridges story', 'Machoke': 'Teaches Strength',
+    'Graveler': 'Teaches Rollout', 'Ludicolo': 'Party helper', 'Chef Dente': 'Unlocks cooking. Rescue Dente in Rocky Ridges first',
+    'Froakie': 'Skylands story', 'Dragonite': 'Teaches Glide', 'Gyarados': 'Teaches Waterfall', 'Gulpin': 'Carries extra items when it follows you',
+    'Magnemite': 'Teaches Magnet Rise late in the game'
   };
+  var LEGEND = ['Kyogre', 'Raikou', 'Entei', 'Suicune', 'Volcanion', 'Articuno', 'Zapdos', 'Moltres', 'Lugia', 'Ho-Oh', 'Mewtwo', 'Mew', 'Phione', 'Manaphy', 'Cresselia'];
+  function wayText(w) {
+    var bits = [DATA.habitats[w[0]][1]];
+    if (w[1]) bits.push(['', 'rare', 'very rare'][w[1]]);
+    if (w[2]) bits.push(['', 'only at night', 'not at night'][w[2]]);
+    if (w[3]) bits.push(['', 'only in rain', 'not in rain', 'only in sun'][w[3]]);
+    if (w[4]) bits.push('only in ' + w[4].replace(' or a Cloud', ' or on a Cloud'));
+    return bits.join(' · ').replace('only in a Cloud', 'only on a Cloud');
+  }
+  function skillNames(p) {   // "Litter (Honey)" says what it drops
+    return p[5].map(function (k) {
+      if (k !== 'Litter') return k;
+      var drops = Object.keys(DATA.litter).filter(function (n) { return DATA.litter[n].indexOf(p[2]) !== -1; });
+      return drops.length ? k + ' (' + drops.join(', ') + ')' : k;
+    });
+  }
   var BY_ID = {};
 
   function sprite(dex, alt) {
@@ -1499,63 +1504,64 @@
   }
 
   function skillTags(el, skills) {
-    if (!skills) return;
-    skills.split(', ').forEach(function (s) {
-      var tag = document.createElement('span');
-      tag.className = 'skill';
-      tag.textContent = s;
-      el.appendChild(tag);
-    });
+    skills.forEach(function (k) { el.appendChild(make('span', 'skill', k)); });
   }
 
-  function buildList(listId, rows) {
-    var ul = document.getElementById(listId);
-    rows.forEach(function (r) {
-      var id = 'p-' + r[0];
-      BY_ID[id] = { dex: r[1], name: r[2], skills: r[3], note: r[4] };
-      var li = document.createElement('li');
-      var label = document.createElement('label');
-      var box = document.createElement('input');
-      box.type = 'checkbox';
-      box.dataset.id = id;
-      box.dataset.group = 'poke';
-      var txt = document.createElement('span');
-      txt.className = 'txt';
-      txt.innerHTML = '<b></b><span class="skills"></span><small></small>';
-      txt.querySelector('b').textContent = r[2];
-      skillTags(txt.querySelector('.skills'), r[3]);
-      txt.querySelector('small').textContent = r[4];
-      label.appendChild(box);
-      label.appendChild(sprite(r[1]));
+  var ROWS = [];
+  function buildGroup(title, list, open) {
+    var box = make('details', 'group'), sum = make('summary', '', title + ' '), count = make('small'), ul = make('ul', 'poke-list');
+    box.open = !!open;
+    sum.appendChild(count);
+    box.appendChild(sum);
+    box.appendChild(ul);
+    list.forEach(function (p) {
+      var id = 'p-' + p[0], role = STORY[p[2]] || '', ways = p[6].map(wayText), lines = [];
+      if (role) lines.push(role + '.');
+      if (p[7]) lines.push(p[7]);
+      BY_ID[id] = { dex: p[1], name: p[2], skills: skillNames(p), note: lines.concat(ways.join(' — or ')).join(' ') };
+      var li = make('li'), label = make('label'), input = make('input'), txt = make('span', 'txt'), tags = make('span', 'skills');
+      input.type = 'checkbox';
+      input.dataset.id = id;
+      input.dataset.group = 'poke';
+      txt.appendChild(make('b', '', p[2]));
+      skillTags(tags, BY_ID[id].skills);
+      txt.appendChild(tags);
+      lines.forEach(function (t) { txt.appendChild(make('small', '', t)); });
+      ways.forEach(function (t) { txt.appendChild(make('small', 'way', t)); });
+      label.appendChild(input);
+      label.appendChild(sprite(p[1]));
       label.appendChild(txt);
-      var star = document.createElement('button');
+      var star = make('button', 'star');
       star.type = 'button';
-      star.className = 'star';
       star.dataset.id = id;
-      star.setAttribute('aria-label', 'Favourite ' + r[2]);
+      star.setAttribute('aria-label', 'Favourite ' + p[2]);
+      li.id = 'row-' + p[0];
       li.appendChild(label);
       li.appendChild(star);
       ul.appendChild(li);
+      ROWS.push({ li: li, box: box, input: input, p: p, name: norm(p[2]) });
     });
+    document.getElementById('poke-groups').appendChild(box);
+    return { box: box, count: count, title: title };
   }
-  buildList('poke-story', POKEMON.story);
-  buildList('poke-legend', POKEMON.legend);
-  buildList('poke-extra', POKEMON.extra);
+  var MON = {};
+  DATA.pokemon.forEach(function (p) { MON[p[2]] = p; });
+  function rest(g) { return DATA.pokemon.filter(function (p) { return p[3] === g && !STORY[p[2]] && LEGEND.indexOf(p[2]) === -1; }); }
+  function pick(names) { return names.map(function (n) { return MON[n]; }).filter(Boolean); }
+  var GROUPS = [
+    buildGroup('Story and helpers', pick(Object.keys(STORY)), true),
+    buildGroup('Legendaries', pick(LEGEND)),
+    buildGroup('Everyone else', rest(0)),
+    buildGroup('Bubbly Basin (Expansion Pass)', rest(1)),
+    buildGroup('Dazzling Decorations (Expansion Pass)', rest(2)),
+    buildGroup('Event Pokémon', rest(3))
+  ];
+  if (!DATA.pokemon.length) document.getElementById('poke-groups').textContent = 'The Pokémon list could not load. Open the page once with internet, then it works offline too.';
 
   // pictures next to names in the text
   document.querySelectorAll('.pk[data-dex]').forEach(function (el) {
     el.insertBefore(sprite(el.dataset.dex), el.firstChild);
   });
-
-  // ---------- items, dishes and skills (from data.js) ----------
-  var DATA = window.POKOPIA || { items: [], dishes: [], skills: {}, litter: {}, flavours: {} };
-  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); }
-  function make(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
 
   // what an item turns into: [from, to, how]
   var TURNS = [
@@ -1835,7 +1841,7 @@
         if (!line[1]) return;
         var div = make('div', line[2] || '');
         if (line[0]) div.appendChild(make('b', '', line[0] + ': '));
-        div.appendChild(document.createTextNode(line[1]));
+        div.appendChild(typeof line[1] === 'string' ? document.createTextNode(line[1]) : line[1]);
         li.appendChild(div);
       });
       ul.appendChild(li);
@@ -1879,6 +1885,39 @@
     DISHES.appendChild(rowList(rows));
   });
 
+  // names you can tap to jump to the checklist
+  function monLinks(list, note) {
+    var span = make('span');
+    list.forEach(function (p, i) {
+      if (i) span.appendChild(document.createTextNode(', '));
+      var b = make('button', 'mon', p[2]);
+      b.type = 'button';
+      b.dataset.mon = p[0];
+      span.appendChild(b);
+      if (p[3]) span.appendChild(document.createTextNode(p[3] === 3 ? '†' : '*'));
+      if (note && note(p)) span.appendChild(document.createTextNode(' (' + note(p) + ')'));
+    });
+    return span;
+  }
+
+  // every habitat and who it attracts
+  ['Main game', 'Bubbly Basin (Expansion Pass)', 'Dazzling Decorations (Expansion Pass)', 'Events'].forEach(function (title, g) {
+    var rows = [];
+    DATA.habitats.forEach(function (h, i) {
+      if (h[2] !== g) return;
+      var who = DATA.pokemon.filter(function (p) { return p[6].some(function (w) { return w[0] === i; }); });
+      rows.push([make('strong', '', h[0]), ['', h[1]], ['Attracts', monLinks(who, function (p) {
+        var area = p[6].filter(function (w) { return w[0] === i; })[0][4];   // empty = anywhere
+        return area && 'only in ' + area.replace(' or a Cloud Island', '');
+      }), 'who']]);
+    });
+    if (!rows.length) return;
+    var box = make('details', 'group');
+    box.appendChild(make('summary', '', title + ' (' + rows.length + ')'));
+    box.appendChild(rowList(rows));
+    document.getElementById('habitat-groups').appendChild(box);
+  });
+
   // every skill and who has it
   var SKILL_INFO = [
     ['Build', 'Builds houses and buildings from kits.'],
@@ -1916,10 +1955,46 @@
     ['Trendsetting', 'Shows accessories at the shop and rates your outfit photos.']
   ];
   var skillRows = SKILL_INFO.map(function (s) {
-    var who = (DATA.skills[s[0]] || []).map(function (m) { return m[0] + ['', '*', '†'][m[1]]; });
-    return [make('strong', '', s[0]), ['', s[1]], ['Who', who.join(', '), 'who']];
+    var who = DATA.pokemon.filter(function (p) { return p[5].indexOf(s[0]) !== -1; });
+    return [make('strong', '', s[0] + ' (' + who.length + ')'), ['', s[1]], ['Who', monLinks(who), 'who']];
   });
   document.getElementById('skill-list').appendChild(rowList(skillRows));
+
+  // ---------- filters on the checklist ----------
+  var pokeBox = document.getElementById('poke-search'), pokeSkill = document.getElementById('poke-skill'), pokeTodo = document.getElementById('poke-todo');
+  SKILL_INFO.map(function (s) { return s[0]; }).sort().forEach(function (k) { pokeSkill.appendChild(make('option', '', k)).value = k; });
+  function filterPokes() {
+    var q = norm(pokeBox.value.trim()), k = pokeSkill.value, on = q || k || pokeTodo.checked, any = false;
+    ROWS.forEach(function (r) {
+      var ok = (!q || r.name.indexOf(q) !== -1) && (!k || r.p[5].indexOf(k) !== -1) && (!pokeTodo.checked || !r.input.checked);
+      r.li.classList.toggle('f-hide', !ok);
+    });
+    GROUPS.forEach(function (g, i) {
+      var left = g.box.querySelectorAll('li:not(.f-hide)').length;
+      g.box.classList.toggle('f-hide', !left);
+      g.box.open = on ? !!(left && (q || k || i === 0)) : i === 0;
+      if (left) any = true;
+    });
+    document.getElementById('poke-none').classList.toggle('f-hide', any);
+  }
+  pokeBox.addEventListener('input', filterPokes);
+  pokeSkill.addEventListener('change', filterPokes);
+  pokeTodo.addEventListener('change', filterPokes);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mon]');
+    if (!b) return;
+    if (search.value) { search.value = ''; search.dispatchEvent(new Event('input')); }
+    pokeBox.value = '';
+    pokeSkill.value = '';
+    pokeTodo.checked = false;
+    filterPokes();
+    var row = document.getElementById('row-' + b.dataset.mon);
+    document.getElementById('collect').open = true;
+    row.closest('.group').open = true;
+    row.scrollIntoView({ block: 'center' });
+    row.classList.add('flash');
+    setTimeout(function () { row.classList.remove('flash'); }, 2500);
+  });
 
   // ---------- daily reset at 5 AM ----------
   function dayKey() {
@@ -1986,6 +2061,9 @@
     document.getElementById('story-progress').innerHTML = count('[data-group=story] input') + ' story steps done';
     document.getElementById('ending-progress').innerHTML = count('[data-group=ending] input') + ' ending deliveries ready';
     document.getElementById('poke-progress').innerHTML = count('input[data-group=poke]') + ' Pokémon found';
+    GROUPS.forEach(function (g) {
+      g.count.textContent = '(' + g.box.querySelectorAll('input:checked').length + ' of ' + g.box.querySelectorAll('input').length + ')';
+    });
     checkDailyReset();
   }
 
@@ -2092,7 +2170,12 @@
         d.hidden = false;
         if (openBefore) d.open = openBefore[i];
       });
-      if (openBefore) { itemBox.value = ''; showItems(''); }
+      if (openBefore) {
+        itemBox.value = '';
+        showItems('');
+        document.querySelectorAll('.group').forEach(function (g) { g.hidden = false; g.open = false; });
+        filterPokes();
+      }
       openBefore = null;
       document.querySelectorAll('[data-search-hidden]').forEach(function (el) {
         el.hidden = false;
@@ -2102,6 +2185,7 @@
       return;
     }
 
+    if (!openBefore) { pokeBox.value = ''; pokeSkill.value = ''; pokeTodo.checked = false; filterPokes(); }
     if (!openBefore) openBefore = Array.prototype.map.call(cards, function (d) { return d.open; });
 
     var shown = 0;
@@ -2134,6 +2218,11 @@
         if (norm(p.textContent).indexOf(q) !== -1) any = true;
       });
 
+      d.querySelectorAll('.group').forEach(function (g) {
+        var hit = Array.prototype.some.call(g.querySelectorAll('li'), function (li) { return !li.hidden; });
+        g.hidden = !hit;
+        g.open = hit && !titleHit;
+      });
       d.hidden = !any;
       if (any) { d.open = true; shown++; }
     });
