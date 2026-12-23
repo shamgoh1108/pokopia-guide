@@ -314,8 +314,14 @@
     .group > summary small { color: var(--muted); font-weight: 400; }
     .group > ul { padding: 0 0.9rem 0.5rem; margin: 0; }
 
+    .team { padding: 0.7rem 0.9rem; margin: 0.6rem 0; }
+    .team p { margin-bottom: 0.4rem; }
+    .team p:last-child { margin-bottom: 0; }
+
     /* farm maps: one square = one block */
     .plan-body { padding: 0 0.9rem 0.6rem; }
+    .group, h3[id] { scroll-margin-top: 1rem; }
+    .pk[data-mon] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
     .plan { margin: 0.5rem 0 1rem; text-align: center; }
     .plan-grid { display: grid; gap: 1px; padding: 6px; margin: 0 auto; background: var(--border); border-radius: 8px; }
     .plan-grid i { aspect-ratio: 1; min-width: 0; border-radius: 3px; }
@@ -583,7 +589,7 @@
           <li><label><input type="checkbox" data-id="s3-1"><span>Plant red tall grass to meet Scorbunny.</span></label></li>
           <li><label><input type="checkbox" data-id="s3-2"><span>Make a training field (4 red tall grass + 2 sandbags) to get <strong>Machoke</strong>. Use its <strong>Strength</strong> to push the Pokémon Center back into place.</span></label></li>
           <li><label><input type="checkbox" data-id="s3-3"><span>Rescue <strong>Chef Dente</strong> with bread (see <a href="#cooking">Cooking</a>). This unlocks cooking.</span></label></li>
-          <li><label><input type="checkbox" data-id="s3-4"><span><strong>"Time to Party":</strong> find DJ Rotom in the tunnel and give it a CD. Then put out a Party Pot, display an appraised relic, bring a Hype Pokémon, and fill 5 Party Platters with different dishes.</span></label></li>
+          <li><label><input type="checkbox" data-id="s3-4"><span><strong>"Time to Party":</strong> find DJ Rotom in the tunnel and give it a CD (from <a href="#how-relics">glowing spots</a>). Then put out a Party Pot, display an <a href="#how-relics">appraised relic</a>, bring a Hype Pokémon, and fill 5 Party Platters with different dishes.</span></label></li>
           <li><label><input type="checkbox" data-id="s3-5"><span>For the final meal, bring <strong>15 Leppa Berries, 15 Wheat, 15 Beans and 5 Honey</strong>, plus 5 Pokémon including Chef Dente.</span></label></li>
           <li><label><input type="checkbox" data-id="s3-6"><span><strong>Volcanion</strong> sets off fireworks. Talk to it at the mountain top.</span></label></li>
         </ul>
@@ -652,7 +658,7 @@
             <tr><td><strong>Aspear</strong></td><td>Seed in a Poké Ball by the Bleak Beach waterfall</td></tr>
             <tr><td><strong>Chesto</strong></td><td>Seed in a Poké Ball near Smearguru, a bit below the middle of Bleak Beach</td></tr>
             <tr><td><strong>Pecha</strong></td><td>Seed on the side path by the Lava Lake in Rocky Ridges (enter the volcano left of the Pokémon Center). You need powered-up Cut, so eat bread first.</td></tr>
-            <tr><td><strong>Lum</strong></td><td>Seed past Gimmighoul's Manor in Rocky Ridges (take the manor's far-right door into the lava area)</td></tr>
+            <tr><td><strong>Lum</strong></td><td>Seed past the old museum in Rocky Ridges, where <a href="#how-collect">Gimmighoul</a> lives. Take the far-right door into the lava area.</td></tr>
             <tr><td><strong>Rawst</strong></td><td>Seed on the top-left island of Sparkling Skylands, in a hole with hanging vines</td></tr>
           </tbody>
         </table>
@@ -661,7 +667,8 @@
         <li>Plant the seeds to grow your own berry trees close to home.</li>
         <li><strong>Dried-up trees:</strong> spray them with Water Gun. They come back to life and keep giving berries forever.</li>
         <li>Each world naturally grows Leppa plus <strong>one other random berry</strong>, so collect every seed you find.</li>
-        <li>Pokémon with the <strong>Trade</strong> skill at Pokémon Centers can also swap berries with you.</li>
+        <li>Pokémon with the <strong>Trade</strong> skill at Pokémon Centers can also swap berries with you. <a href="#how-trade">How to trade</a>.</li>
+        <li><strong>Missing a seed?</strong> <a href="#how-collect">Gimmighoul</a> can give you berry seeds as a gift.</li>
       </ul>
 
       <h3>…get all the vegetables?</h3>
@@ -669,7 +676,7 @@
         <table>
           <thead><tr><th>Crop</th><th>Where to get seeds</th><th>Used for</th></tr></thead>
           <tbody>
-            <tr><td><strong>Beans</strong></td><td>Drilbur gives you 5 to start. Also found wild in Withered Wasteland and Rocky Ridges, and sold in the shop.</td><td>All hamburger steaks, Healthy Soup</td></tr>
+            <tr><td><strong>Beans</strong></td><td>Drilbur gives you 5 to start. Also found wild in Withered Wasteland, Rocky Ridges and Skylands, and sold in the shop.</td><td>All hamburger steaks, Healthy Soup</td></tr>
             <tr><td><strong>Wheat</strong></td><td>Wild in Rocky Ridges and Skylands, gifts from Rocky Ridges Pokémon, red Poké Balls, and the shop</td><td>All breads</td></tr>
             <tr><td><strong>Tomatoes</strong></td><td>Wild in Bleak Beach and Skylands. Finding wild ones unlocks seeds in the shop.</td><td>Tomato Hamburger Steak. They <strong>must</strong> be watered.</td></tr>
             <tr><td><strong>Potatoes</strong></td><td>Dragonite Doll Dream Island, sparkling water ripples in Skylands, and the shop</td><td>Potato and Vibrant Hamburger Steaks</td></tr>
@@ -697,7 +704,7 @@
           </ul>
         </li>
         <li><strong>Cooking tools</strong> (Cutting Board, Cooking Pot, Bread Oven, Frying Pan) unlock one by one after rescuing Chef Dente. Make them at the Workbench.</li>
-        <li><strong>Sprinkler</strong> (waters crops for you): look for it in the shop or as a daily special.</li>
+        <li><strong>Sprinkler</strong> (waters crops for you): photograph the one near the Pokémon Center in Rocky Ridges and copy it at the 3D printer for 4 Pokémetal. <a href="#important-items">More ways to get it</a>.</li>
         <li>Your <strong>moves</strong> are your real tools, so meet new Pokémon to learn more. See <a href="#moves">Moves</a>.</li>
       </ul>
 
@@ -716,12 +723,177 @@
       <h3>…attract a specific Pokémon?</h3>
       <ol>
         <li>Find its habitat in the <a href="#habitats">Habitats</a> lists, or in the <strong>Habitat Dex</strong> in your Pokédex.</li>
-        <li>Build it in the right area. Some need water, ocean water or a high spot.</li>
+        <li>Build it in the right area. Some need water, ocean water or a high spot. "Only in Palette Town"? See <a href="#how-palette">how to get there</a>.</li>
         <li>If something else already lives there, move that Pokémon into a house to free up the spot.</li>
-        <li>Rare ones (★★ or ★★★) take longer. Feed Mosslax a <strong>Spicy</strong> dish to make Pokémon show up more often.</li>
+        <li>Ones marked <strong>rare</strong> or <strong>very rare</strong> take longer. Feed Mosslax a <strong>Spicy</strong> dish to make Pokémon show up more often.</li>
         <li>Some only come out at certain times of day, so check in the morning and again at night.</li>
         <li>Already seen it but can't find it? Use the <strong>Fly trick</strong> in <a href="#tricks">Tricks</a>.</li>
       </ol>
+
+      <h3 id="how-more">…do the trickier things other tips mention?</h3>
+      <p>Tap one to open it.</p>
+      <details class="group" id="how-collect">
+        <summary>💰 Find Gimmighoul and Gholdengo <small>· they swap feathers and relics for gifts</small></summary>
+        <div class="plan-body">
+          <p>Both do the same job, so <strong>Gimmighoul is enough</strong>. Gholdengo is a nice extra for later. It doesn't grow out of Gimmighoul. You attract it on its own.</p>
+          <p><strong><span class="pk" data-dex="999">Gimmighoul</span>: go and meet it in Rocky Ridges</strong></p>
+          <ol>
+            <li>Face the Pokémon Center and look to the <strong>right</strong>. Break the piles of volcanic ash with <strong>Rock Smash</strong>.</li>
+            <li>Follow the <strong>train tracks</strong> into the mine, up to the lava.</li>
+            <li>Go right at the lava, then keep heading <strong>north</strong>. Cross the lava with blocks, or spray it with Water Gun to turn it into rock.</li>
+            <li>You reach an <strong>old museum</strong>. Talk to the <strong>red treasure chest</strong> on the stand. That's Gimmighoul!</li>
+            <li>It asks to see a <strong>Rainbow Feather</strong>. Show it one, and it starts swapping. See <a href="#how-feathers">how to get feathers</a>.</li>
+            <li>Want it at home? Build its habitat anywhere: <strong>3 posts (any) + 1 pedestal or Exhibition stand + 1 large Lost Relic</strong>. A small relic won't work. See <a href="#how-relics">how to find relics</a>. Arcanine can show up there too.</li>
+          </ol>
+          <p><strong><span class="pk" data-dex="1000">Gholdengo</span>: build a luxury room</strong></p>
+          <ol>
+            <li>Put a <strong>Luxury lamp + Luxury bed + Luxury sofa + Luxury table</strong> close together, in any area.</li>
+            <li>The lamp needs <a href="#how-power">electricity</a>.</li>
+            <li>Gholdengo is <strong>rare</strong>, so leave it standing and check back each day. A <strong>Spicy</strong> dish for <a href="#mosslax">Mosslax</a> helps.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>To craft</th><th>You need</th><th>Recipe: Rocky Ridges shop</th></tr></thead>
+              <tbody>
+                <tr><td>Luxury table</td><td>4 Limestone, 2 Gold ingots</td><td>Lv. 8</td></tr>
+                <tr><td>Luxury sofa</td><td>4 Limestone, 2 Gold ingots, 1 Fluff</td><td>Lv. 8</td></tr>
+                <tr><td>Luxury lamp</td><td>2 Limestone, 1 Gold ingot</td><td>Lv. 9</td></tr>
+                <tr><td>Luxury bed</td><td>4 Limestone, 2 Gold ingots, 2 Fluff</td><td>Lv. 10</td></tr>
+                <tr><td><strong>All four</strong></td><td><strong>14 Limestone, 7 Gold ingots, 3 Fluff</strong></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Gimmighoul's gifts can also be luxury furniture, and the <strong>Gray cottage kit</strong> (a lucky find in sparkling ripples) comes with all four.</p>
+          <p><strong>How to swap</strong></p>
+          <ul>
+            <li>Talk to it and offer a <strong>Rainbow Feather</strong>, a <strong>Silver Feather</strong> or an <strong>appraised Lost Relic</strong>. You get 1 gift for each.</li>
+            <li>The gift is always a surprise, and it doesn't matter which one you give. It can be furniture, berry seeds, fossils, music mats, or a Smooth, Damp, Heat or Icy Rock.</li>
+            <li>Keep <strong>5 Rainbow and 5 Silver Feathers</strong> first. You need them for the bells that call Ho-Oh and Lugia.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group" id="how-feathers">
+        <summary>🌈 Get Rainbow and Silver Feathers <small>· from Ho-Oh and Lugia</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li>Listen for a loud cry, then look up. <span class="pk" data-dex="250">Ho-Oh</span> or <span class="pk" data-dex="249">Lugia</span> is flying past. It can happen in any area, but not on Dream Islands.</li>
+            <li>Wait until it leaves. It drops one feather.</li>
+            <li><strong>Rainbow Feather:</strong> look for smoke and flames. Put them out with <strong>Water Gun</strong>, then pick it up.</li>
+            <li><strong>Silver Feather:</strong> look for a small whirlwind. Use <strong>Cut</strong> on it, then pick it up.</li>
+            <li>Be quick! The feather disappears if you wait too long.</li>
+          </ol>
+          <ul>
+            <li><strong>Want more of them?</strong> Give <a href="#mosslax">Mosslax</a> a <strong>Dry</strong> dish. Crushed-berry salad is the best one: Leaf + Chesto Berry, with a Crush Pokémon.</li>
+            <li>Some players see Ho-Oh more on sunny days and Lugia more on rainy days. Others say the weather doesn't matter.</li>
+            <li><strong>Use them for:</strong> the Clear Bell (5 Rainbow) and Tidal Bell (5 Silver), then swap the rest with <a href="#how-collect">Gimmighoul</a>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group" id="how-relics">
+        <summary>🏺 Find Lost Relics and fossils <small>· glowing spots in the ground</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li>Look for <strong>blocks that glow</strong> in the ground or in walls. New ones appear every day. The Item finder calls this "buried treasure" or "glowing terrain".</li>
+            <li>Break them with <strong>Rock Smash</strong>. For one under your feet, point the camera down first.</li>
+            <li>About to explode? Quickly spray it with <strong>Water Gun</strong>.</li>
+            <li>You can get a <strong>Lost Relic</strong>, a <strong>fossil</strong>, a music CD, a doll or a Mysterious Slate (27 of them unlock <span class="pk" data-dex="151">Mew</span>).</li>
+          </ol>
+          <ul>
+            <li><strong>Find hidden ones:</strong> bring a <strong>Search</strong> Pokémon like <span class="pk" data-dex="529">Drilbur</span> and hold <strong>A</strong> with the <strong>Dowsing Machine</strong>. It beeps faster as you get closer. You get the machine from Hitmonchan's request in Withered Wasteland.</li>
+            <li><strong>Find more:</strong> give <a href="#mosslax">Mosslax</a> a <strong>Sweet</strong> dish, and dig on days when the Pokédex says it's your lucky day.</li>
+            <li><strong>Appraise your relics:</strong> show them to <strong>Professor Tangrowth</strong>, who walks around near the Pokémon Center. You can do up to 10 at once. Until then you can't display or swap them.</li>
+          </ul>
+          <p><strong>Fossil Pokémon:</strong> put every piece of one fossil on a pedestal or Exhibition stand (1 Stone + 1 Lumber). Leave, come back later, and the Pokémon appears. The old museum in Rocky Ridges already has some stands. Fossils don't need appraising. One stand is enough unless the list says 2.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pokémon</th><th>Fossil pieces</th><th>Dig in</th></tr></thead>
+              <tbody>
+                <tr><td>Shieldon</td><td>1 Armor</td><td>Withered Wasteland</td></tr>
+                <tr><td>Bastiodon</td><td>3 Shield, on 2 stands</td><td>Withered Wasteland</td></tr>
+                <tr><td>Amaura</td><td>1 Sail</td><td>Bleak Beach</td></tr>
+                <tr><td>Aurorus</td><td>3 Tundra</td><td>Bleak Beach</td></tr>
+                <tr><td>Tyrunt</td><td>1 Jaw</td><td>Rocky Ridges</td></tr>
+                <tr><td>Tyrantrum</td><td>4 Despot, on 2 stands</td><td>Rocky Ridges</td></tr>
+                <tr><td>Cranidos</td><td>1 Skull</td><td>Sparkling Skylands</td></tr>
+                <tr><td>Rampardos</td><td>3 Headbutt</td><td>Sparkling Skylands</td></tr>
+                <tr><td>Aerodactyl</td><td>5 Wing</td><td>Any of the 4 areas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All of them can also be dug up in Palette Town.</p>
+        </div>
+      </details>
+      <details class="group" id="how-trade">
+        <summary>🛍️ Trade with a Trade Pokémon <small>· swap your items for theirs</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li>Go to a rebuilt <strong>Pokémon Center</strong>. A Pokémon with the <strong>Trade</strong> skill often stands at the counter. It won't be there while an event visitor is.</li>
+            <li>Pick something you want. A scale shows how many points it's worth.</li>
+            <li>Add up to <strong>4 kinds of items</strong> from your bag until you reach that number. You don't pay with Life Coins.</li>
+            <li>Things it likes show in <strong>orange</strong> and count for <strong>50% more</strong>. Check its likes in the Pokédex first.</li>
+          </ol>
+          <p><strong>Open your own shop:</strong> put a <strong>Cash register</strong> on a table and give it <a href="#how-power">electricity</a>. A bigger counter shows more items. The register costs 1 Iron ore, and the recipe is in the Bleak Beach shop.</p>
+        </div>
+      </details>
+      <details class="group" id="how-power">
+        <summary>⚡ Power things with electricity <small>· lamps, vending machines, registers</small></summary>
+        <div class="plan-body">
+          <p>Almost every machine or lamp uses <strong>1 power</strong>. Make at least as much as you use, or everything on that line switches off.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Makes power</th><th>How much</th><th>Good to know</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Generate Pokémon</strong></td><td>A little</td><td>Ask it to follow you to the machine. Only lasts a while.</td></tr>
+                <tr><td><strong>Mini generator</strong></td><td>5</td><td>Easiest. Craft with 1 Pokémetal. Recipe: Skylands shop, Lv. 6.</td></tr>
+                <tr><td><strong>Windmill kit</strong></td><td>10, or 20 high up</td><td>Works by itself</td></tr>
+                <tr><td><strong>Waterwheel kit</strong></td><td>20</td><td>Needs water flowing onto it</td></tr>
+                <tr><td><strong>Furnace kit</strong></td><td>30</td><td>Needs things to burn, such as Lumber. This is not the Smelting furnace.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>The three kits are in the <strong>PC Shop</strong>, and Build Pokémon put them up.</li>
+            <li><strong>Carry it with Utility poles.</strong> Place them up to <strong>10 blocks</strong> from a machine and up to <strong>15 blocks</strong> from the next pole. A pole lights up when it's connected.</li>
+            <li><strong>Pole recipe:</strong> in a Poké Ball on the small island south-west of Bleak Beach. 2 Iron ore + 2 Stone make 5 poles.</li>
+            <li><strong>Want it tidy?</strong> Finish Porygon's request in Skylands to craft a small Wireless power transmitter.</li>
+            <li><strong>Inside houses:</strong> a connected cottage or house powers everything inside. Huts don't, so put a Mini generator in the hut.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group" id="how-palette">
+        <summary>🏝️ Visit Palette Town and Cloud Islands <small>· two extra places to build</small></summary>
+        <div class="plan-body">
+          <p><strong>Palette Town</strong> is a big open area to build whatever you like. It has no story, but some Pokémon only live there.</p>
+          <ol>
+            <li>Learn <strong>Rock Smash</strong> from <span class="pk" data-dex="107">Hitmonchan</span>.</li>
+            <li>Go to the beach on the <strong>far west of Withered Wasteland</strong>. Break the soil blocks in the way.</li>
+            <li>Fill the gap with blocks to make a bridge, and walk across. A warning may pop up if you go early. You can still go in.</li>
+            <li>Check the <strong>PC</strong> in its Pokémon Center to meet <span class="pk" data-dex="133">Eevee</span>.</li>
+          </ol>
+          <p>Go there for Eevee's family, everything marked "only in Palette Town", the three legendary bird kits, and more <a href="#dolls">dolls</a> in the shop.</p>
+          <p><strong>Cloud Islands</strong> are online islands you can share with friends.</p>
+          <ul>
+            <li>Use any Pokémon Center PC: <strong>Link Play → Play on a Cloud Island</strong>. It opens at Environment Level 2 and needs <strong>Nintendo Switch Online</strong>.</li>
+            <li>You get a <strong>separate bag</strong> there, so you can't bring items home. You can take reference photos and copy the items at your own 3D printer.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group" id="how-words">
+        <summary>📖 Words this guide uses <small>· DLC, Lv., reference photo…</small></summary>
+        <div class="plan-body">
+          <ul>
+            <li><strong>DLC</strong> or <strong>Expansion Pass:</strong> extra content you buy. It adds Bubbly Basin and Dazzling Decorations. Skip those lines if you don't have it.</li>
+            <li><strong>Environment Level (Lv.):</strong> how nice an area is. It goes up as Pokémon get <a href="#friends">happier</a>. "Shop Lv. 6" means that area needs level 6 before its shop sells the item.</li>
+            <li><strong>PC Shop:</strong> the shop on the computer in every Pokémon Center. Each area sells different things.</li>
+            <li><strong>Habitat:</strong> a few things placed close together that <a href="#habitats">attract a Pokémon</a>.</li>
+            <li><strong>Kit:</strong> a building in a box. Place it, add the materials, and bring a Build Pokémon. See <a href="#homes">Homes</a>.</li>
+            <li><strong>Reference photo and 3D printer:</strong> take a photo of an item, then print a copy. See <a href="#important-items">the important items</a>.</li>
+            <li><strong>Sparkling ripples:</strong> shiny circles in water. Check them for recipes, seeds and kits.</li>
+            <li><strong>PP:</strong> your energy for moves. <a href="#cooking">Food</a> fills it up.</li>
+            <li><strong>Skill:</strong> what a Pokémon is good at. The game says "specialty". See <a href="#skills">all skills</a>.</li>
+          </ul>
+        </div>
+      </details>
 
       <h3>…build a super productive area?</h3>
       <p>See <a href="#setups">Busy-bee setups</a>: Pokémon that make items, paired with Pokémon that collect them.</p>
@@ -933,7 +1105,7 @@
     <div class="body">
       <ul>
         <li><strong>Building kits</strong> are sold in the PC Shop inside any Pokémon Center. Place the kit, add the materials it needs, and have a <strong>Build</strong> Pokémon (like Timburr) build it.</li>
-        <li>You can also build your own house: walls at least 2 blocks high, a door, and at least 3 pieces of furniture. Up to 4 Pokémon can share a house.</li>
+        <li>You can also build your own house: walls or a fence (even 1 block high), a door or gate, and at least 3 pieces of furniture. Up to 4 Pokémon can share a house.</li>
       </ul>
       <p>To see what each Pokémon is good at, check <a href="#skills">Pokémon skills explained</a>.</p>
     </div>
@@ -965,7 +1137,7 @@
             <tr><td><strong>Building a kit</strong></td><td><strong>Build:</strong> <span class="pk" data-dex="532">Timburr</span>, <span class="pk" data-dex="66">Machop</span></td><td>Put down the kit, then bring the builder to it with "Follow me!". Extra builders finish it faster.</td></tr>
             <tr><td><strong>Rebuilding a Pokémon Center</strong></td><td>Build + Bulldoze + Chop</td><td>Needs a big team of about 8 Pokémon.</td></tr>
             <tr><td><strong>Faster crops</strong></td><td><strong>Grow:</strong> <span class="pk" data-dex="1">Bulbasaur</span>, <span class="pk" data-dex="722">Rowlet</span></td><td>Keep it near the farm or bring it along while farming.</td></tr>
-            <tr><td><strong>Electricity</strong></td><td><strong>Generate:</strong> <span class="pk" data-dex="25">Pikachu</span>, <span class="pk" data-dex="921">Pawmi</span></td><td>Powers lights and machines. Needed in the Bleak Beach story.</td></tr>
+            <tr><td><strong>Electricity</strong></td><td><strong>Generate:</strong> <span class="pk" data-dex="25">Pikachu</span>, <span class="pk" data-dex="921">Pawmi</span></td><td>Powers lights and machines for a while. Needed in the Bleak Beach story. <a href="#how-power">More ways to make power</a>.</td></tr>
             <tr><td><strong>Free items, hands-free</strong></td><td><strong>Litter + Gather</strong></td><td>Litter Pokémon drop items near their habitat. Put a Community Box nearby plus a Gather Pokémon, and it collects the items into the box for you.</td></tr>
           </tbody>
         </table>
@@ -1007,7 +1179,7 @@
             <tr><td><strong>Everyday exploring</strong></td><td>Burn, Chop, Crush, Grow, Build. For example Charmander, Scyther, Geodude, Bulbasaur, Timburr.</td></tr>
             <tr><td><strong>Building day</strong></td><td>3–4 Build Pokémon + 1 Burn</td></tr>
             <tr><td><strong>Cooking day</strong></td><td>Chef Dente + whichever helpers your recipes need</td></tr>
-            <tr><td><strong>Dream Island trip</strong></td><td>Crush, Chop, Burn, <strong>Storage</strong> (<span class="pk" data-dex="316">Gulpin</span> or <span class="pk" data-dex="317">Swalot</span>) and <strong>Search</strong> (like Drilbur, with a Dowsing Machine)</td></tr>
+            <tr><td><strong>Dream Island trip</strong></td><td>Crush, Chop, Burn, <strong>Storage</strong> (<span class="pk" data-dex="316">Gulpin</span> or <span class="pk" data-dex="317">Swalot</span>) and <strong>Search</strong> (like Drilbur, with a <a href="#how-relics">Dowsing Machine</a>)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1037,7 +1209,7 @@
       <ol>
         <li>Build the habitat for a Litter Pokémon and make friends with it.</li>
         <li>Craft a <strong>Community Box</strong> and put it right next to that habitat.</li>
-        <li>Move a <strong>Gather</strong> Pokémon in nearby. <span class="pk" data-dex="837">Rolycoly</span> is the best pick, because it can also <strong>Burn</strong>. <span class="pk" data-dex="67">Machoke</span> works too. (Machop only shows up in Palette Town or on a Cloud Island.)</li>
+        <li>Move a <strong>Gather</strong> Pokémon in nearby. <span class="pk" data-dex="837">Rolycoly</span> is the best pick, because it can also <strong>Burn</strong>. <span class="pk" data-dex="67">Machoke</span> works too. (Machop only shows up in <a href="#how-palette">Palette Town or on a Cloud Island</a>.)</li>
         <li>It keeps sweeping up the drops into the box. Check it every day or two.</li>
         <li>Want it to do more? Put a <strong>Smelting furnace</strong> next to the box. Gather Pokémon carry ore from the box to the furnace, and a Burn Pokémon smelts it. Keep the furnace filled, because the Burn Pokémon stops when it's empty.</li>
       </ol>
@@ -1055,7 +1227,7 @@
             <tr><td><strong>Vine Rope</strong></td><td>Bellsprout, Weepinbell, Tangela, Tangrowth, Snivy, Servine, Serperior</td><td>Crafting</td></tr>
             <tr><td><strong>Twine</strong></td><td>Spinarak, Ariados, Larvesta, Volcarona. Caterpie, Metapod <span class="dlc">DLC</span></td><td>Crafting</td></tr>
             <tr><td><strong>Leaf</strong></td><td>Venusaur, Vileplume</td><td>Salads</td></tr>
-            <tr><td><strong>Stone</strong></td><td>Blissey, Rampardos, Bastiodon, Tyrantrum, Aurorus</td><td>Building</td></tr>
+            <tr><td><strong>Stone</strong></td><td>Blissey, or the <a href="#how-relics">fossil Pokémon</a> Rampardos, Bastiodon, Tyrantrum, Aurorus</td><td>Building</td></tr>
             <tr><td><strong>Sturdy Stick</strong></td><td>Cacturne</td><td>Campfires, crafting</td></tr>
             <tr><td><strong>Rubbish</strong> (Nonburnable garbage)</td><td>Grimer, Muk, Garbodor. Dhelmise <span class="dlc">DLC</span></td><td>Give it to a Recycle Pokémon to get Iron Ore</td></tr>
             <tr><td><strong>Stardust</strong></td><td>Jirachi (event)</td><td>99 make a Star Piece</td></tr>
@@ -1083,16 +1255,105 @@
         </table>
       </div>
 
-      <h3>Great combos</h3>
-      <p>Put a <strong>Community Box</strong> in the middle of each one.</p>
+      <h3>🏡 In a house or outdoors?</h3>
+      <p><strong>Both work.</strong> A Litter Pokémon always drops its items around its own home, even when it's asleep or away. So the easy rule is:</p>
       <ul>
-        <li><strong>⚙️ Iron farm:</strong> Glimmet + Rolycoly + a Smelting furnace. Glimmet drops ore, and Rolycoly gathers it and smelts it into ingots.</li>
-        <li><strong>🧱 Brick farm:</strong> Trapinch (4 × pink tall grass) + Rolycoly. Trapinch drops clay, and Rolycoly gathers it and bakes it into bricks. You need 40 for the ending.</li>
+        <li><strong>Everyone likes the same place?</strong> Keep them all <strong>outdoors</strong>, close together. This is the quickest farm to build.</li>
+        <li><strong>They like different places?</strong> Give the <strong>Litter</strong> Pokémon a <strong>house from a kit</strong>, and keep the <strong>workers outdoors</strong> next to the box.</li>
+      </ul>
+      <p>This works because the inside of a kit house is its own little world. You can make it dark, dry or humid inside, and nothing changes outside.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pokémon</th><th>Best home</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Litter</strong></td><td>Kit house, such as a Stone hut. Outdoors is fine if it likes that place.</td><td>It gets happier faster, and happier ones drop more. The items land by the door, so they are easy to find.</td></tr>
+            <tr><td><strong>Gather</strong></td><td>Outdoors, in the middle</td><td>Its home area must cover the drops <em>and</em> the Community Box. Press the <strong>right stick</strong> to see the area.</td></tr>
+            <tr><td><strong>Burn, Chop, Recycle</strong></td><td>Outdoors, by the box</td><td>They need to reach the box. A Burn Pokémon also needs to reach the furnace.</td></tr>
+            <tr><td><strong>Trade</strong></td><td>Kit house anywhere nearby</td><td>It works at the shop, so its home can be out of the way.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>A pen is a good "outdoor" home for workers.</strong> Make a fence with a gate, up to <strong>9 × 10 blocks</strong> inside, and add 3 pieces of furniture. Up to 4 Pokémon can live there. With no roof, it stays bright.</li>
+        <li><strong>Moving into a house frees the old habitat,</strong> so a new Pokémon can appear there. Leave the habitat standing.</li>
+        <li><strong>Won't move in?</strong> There may be something inside that it dislikes. Swap the furniture and ask again.</li>
+      </ul>
+      <details class="group">
+        <summary>🌡️ How to make a home bright, dark, dry… <small>· 6 kinds of places</small></summary>
+        <div class="plan-body">
+          <p>To see what a Pokémon likes, open its Pokédex page and go to the last tab.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>It likes</th><th>Do this</th><th>Avoid</th></tr></thead>
+              <tbody>
+                <tr><td>☀️ <strong>Bright</strong></td><td>Leave it outdoors with no roof, or add lamps</td><td>Trees and roofs above it</td></tr>
+                <tr><td>🌑 <strong>Dark</strong></td><td>Add a roof with no windows, or use a cave</td><td>Lamps, candles, campfires, glowing mushrooms</td></tr>
+                <tr><td>🔥 <strong>Warm</strong></td><td>Campfires, candles or a Heat Rock. Add a roof, because rain puts fires out.</td><td>Ice</td></tr>
+                <tr><td>❄️ <strong>Cool</strong></td><td>Ice blocks or an Icy Rock</td><td>Campfires and candles (electric lamps are fine)</td></tr>
+                <tr><td>💧 <strong>Humid</strong></td><td>Put it beside water, a Sprinkler or flowers. Inside a kit house, use a Humidifier or Damp Rock.</td><td>Smooth Rocks</td></tr>
+                <tr><td>🏜️ <strong>Dry</strong></td><td>Put 1 Smooth Rock inside. Outdoors, add a roof against rain.</td><td>Water, flowers and Sprinklers nearby</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Opposites don't mix:</strong> bright and dark, warm and cool, humid and dry. But <strong>bright and warm</strong> go well together.</p>
+        </div>
+      </details>
+
+      <h3>🤝 Teams that like the same place</h3>
+      <p>Pick one row. Choose one or more from <strong>Litter</strong>, add one from <strong>Gather</strong>, and put a Community Box between them. They can all live outdoors together.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Place</th><th>Litter (makes items)</th><th>Gather (fills the box)</th></tr></thead>
+          <tbody>
+            <tr><td>☀️ <strong>Bright</strong></td><td>Combee (honey), Mareep, Flaaffy, Swablu, Altaria (fluff), Venusaur (leaf), Tangela (vine rope), Blissey (stone)</td><td>Minccino, Cinccino, Machoke, Machamp, Espeon, Mime Jr., Mr. Mime</td></tr>
+            <tr><td>💧 <strong>Humid</strong></td><td>Bellsprout, Weepinbell, Tangrowth, Snivy, Servine, Serperior (vine rope), Spinarak, Ariados (twine), Paldean Wooper, Clodsire (clay), Vileplume (leaf), Garbodor (rubbish)</td><td>Dreepy, Drakloak, Dragapult</td></tr>
+            <tr><td>🌑 <strong>Dark</strong></td><td>Haxorus (logs), Glimmet, Glimmora (iron ore), Grimer, Muk (rubbish)</td><td>Duskull, Dusclops, Dusknoir, Gastly, Haunter, Gengar, Mismagius</td></tr>
+            <tr><td>🔥 <strong>Warm</strong></td><td>None, so use kit houses for the Litter Pokémon</td><td>Rolycoly, Carkol, Coalossal, Girafarig, Farigiraf, Drifblim</td></tr>
+            <tr><td>🏜️ <strong>Dry</strong></td><td>Trapinch (clay), Cacturne (sticks), Larvesta, Volcarona (twine), Rampardos, Bastiodon, Tyrantrum (stone)</td><td>None, so give each Litter Pokémon a kit house with a Smooth Rock</td></tr>
+            <tr><td>❄️ <strong>Cool</strong></td><td>Aurorus (stone), Cloyster <span class="dlc">DLC</span> (seashell)</td><td>Veluza <span class="dlc">DLC</span>. Or use a kit house.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>⭐ Ready-made teams</h3>
+      <p>The first four all live <strong>outdoors</strong>. The last three mix <strong>houses and outdoors</strong>.</p>
+      <div class="area team">
+        <p>🍯 <strong>Honey + fluff</strong><br><span class="pk" data-dex="415">Combee</span> + <span class="pk" data-dex="179">Mareep</span> + <span class="pk" data-dex="572">Minccino</span></p>
+        <p><strong>🌳 Outdoors</strong>, no roof. Everyone likes it bright.</p>
+      </div>
+      <div class="area team">
+        <p>🧵 <strong>Twine + vine rope</strong><br><span class="pk" data-dex="167">Spinarak</span> + <span class="pk" data-dex="69">Bellsprout</span> + <span class="pk" data-dex="885">Dreepy</span></p>
+        <p><strong>🌳 Outdoors</strong>, beside water or a Sprinkler. Good next to your crops, because Bellsprout helps them grow.</p>
+      </div>
+      <div class="area team">
+        <p>🔁 <strong>Rubbish to iron ore</strong><br><span class="pk" data-dex="569">Garbodor</span> + <span class="pk" data-dex="885">Dreepy</span></p>
+        <p><strong>🌳 Outdoors</strong>, beside water. Garbodor drops the rubbish and recycles it too.</p>
+      </div>
+      <div class="area team">
+        <p>🪓 <strong>Lumber</strong><br><span class="pk" data-dex="612">Haxorus</span> + <span class="pk" data-dex="355">Duskull</span></p>
+        <p><strong>🌳 Outdoors</strong> in a dark spot: under a roof or in a cave. Haxorus chops its own logs.</p>
+      </div>
+      <div class="area team">
+        <p>⚙️ <strong>Iron ingots</strong><br><span class="pk" data-dex="969">Glimmet</span> + <span class="pk" data-dex="970">Glimmora</span> + <span class="pk" data-dex="67">Machoke</span> + <span class="pk" data-dex="838">Carkol</span> + <span class="pk" data-dex="4">Charmander</span></p>
+        <p><strong>🏠 Houses:</strong> Glimmet and Glimmora, no lights inside.<br><strong>🌳 Outdoors:</strong> the other three in a pen with campfires, the box and the furnace.</p>
+      </div>
+      <div class="area team">
+        <p>🧱 <strong>Bricks</strong><br><span class="pk" data-dex="10253">Paldean Wooper</span> + <span class="pk" data-dex="328">Trapinch</span> + <span class="pk" data-dex="837">Rolycoly</span> + <span class="pk" data-dex="203">Girafarig</span> + <span class="pk" data-dex="324">Torkoal</span></p>
+        <p><strong>🏠 Houses:</strong> Wooper with a Humidifier, Trapinch with a Smooth Rock.<br><strong>🌳 Outdoors:</strong> the other three in a pen with campfires and the box. No furnace needed. You need 40 bricks for the ending.</p>
+      </div>
+      <div class="area team">
+        <p>🎁 <strong>A bit of everything</strong><br><span class="pk" data-dex="411">Bastiodon</span>, <span class="pk" data-dex="168">Ariados</span>, <span class="pk" data-dex="332">Cacturne</span>, <span class="pk" data-dex="179">Mareep</span>, <span class="pk" data-dex="3">Venusaur</span>, <span class="pk" data-dex="415">Combee</span> + <span class="pk" data-dex="572">Minccino</span></p>
+        <p><strong>🏠 Houses:</strong> 6 huts close together, one for each Litter Pokémon.<br><strong>🌳 Outdoors:</strong> Minccino in the middle, so its area covers all 6 doors and the box.</p>
+      </div>
+      <div class="tip"><strong>Start small:</strong> one Litter Pokémon, one Gather Pokémon and one box is already a working farm. Even if they don't like the same place, they still work. A home they like just makes them happier, and happier Litter Pokémon drop more.</div>
+
+      <h3>More combo ideas</h3>
+      <p>Put a <strong>Community Box</strong> in the middle of each one. If two of them like different places, put the Litter Pokémon in a kit house.</p>
+      <ul>
         <li><strong>🔁 Rubbish to iron:</strong> Grimer (fishing rod + seat + muddy water) + Cinccino. Grimer drops rubbish, and Cinccino gathers it and turns it into Iron Ore.</li>
-        <li><strong>🪓 Lumber farm:</strong> Haxorus drops logs and chops them into lumber itself. Add any Gather Pokémon.</li>
         <li><strong>🍯 Honey farm:</strong> Combee + any Gather Pokémon. Bring 3 Honey to Vespiquen for a random piece of furniture, up to 4 times a day.</li>
         <li><strong>🥬 Farm corner:</strong> Venusaur + Bellsprout next to your crops. Both help crops grow, and they drop leaves and vine rope too.</li>
-        <li><strong>🛍️ Trading farm:</strong> Haxorus + any Gather Pokémon + a Trade Pokémon at a powered Cash register on a table. Turn 2 Lumber into 10 Wooden posts, which are worth 1,000 trade points. One Small log makes enough Lumber for 20 posts. You get the recipe after registering 80 Pokémon.</li>
+        <li><strong>🛍️ Trading farm:</strong> Haxorus + any Gather Pokémon + a Trade Pokémon at a <a href="#how-trade">powered Cash register on a table</a>. Turn 2 Lumber into 10 Wooden posts, which are worth 1,000 trade points. One Small log makes enough Lumber for 20 posts. You get the recipe after registering 80 Pokémon.</li>
       </ul>
 
       <h3>Make your farms work better</h3>
@@ -1104,7 +1365,6 @@
         <li><strong>Try a fence.</strong> Some players fence in each farm so the Pokémon stay close to the box. They also keep toys out, because the Pokémon may play instead of work.</li>
         <li><strong>Feed your workers.</strong> Hungry Pokémon stop working, so leave a picnic basket with berries nearby.</li>
         <li><strong>Don't crowd one area.</strong> Players say only about 20 Pokémon show up in an area at once. If a worker is missing, put Honey on its habitat to call it back.</li>
-        <li><strong>Check the home's edges.</strong> Press the <strong>right stick</strong> to see how far a Pokémon's home reaches. Your Gather Pokémon's home should cover the box and the drops.</li>
       </ul>
 
       <h3>More free stuff</h3>
@@ -1112,8 +1372,77 @@
         <li><strong>Keep your Litter Pokémon happy.</strong> Happier ones drop more, so decorate their homes with things they like.</li>
         <li><strong>Copy items with the 3D printer</strong> at a Pokémon Center. While using the camera, press <strong>Y</strong> to switch to a reference photo, then take a photo of the item. Pick that photo at the printer. Most items cost 1 to 10 Pokémetal.</li>
         <li><strong>Good things to copy:</strong> a Sprinkler (4 Pokémetal), a Vending machine (4 Pokémetal) or a full-grown berry tree (1 <em>Rare</em> Pokémetal). There is a Sprinkler to photograph near the Pokémon Center in Rocky Ridges.</li>
-        <li><strong>Make a drinks corner.</strong> Each vending machine with power gives one random drink a day, so three machines give three drinks. Take your drink before you move a machine, or you miss it that day. Drinks can also make hot springs, sea water, muddy water and lava.</li>
+        <li><strong>Make a drinks corner.</strong> Each vending machine with <a href="#how-power">power</a> gives one random drink a day, so three machines give three drinks. Take your drink before you move a machine, or you miss it that day. Drinks can also make hot springs, sea water, muddy water and lava.</li>
       </ul>
+
+      <h3 id="important-items">🔑 How to get the important items</h3>
+      <p><strong>The big trick:</strong> you only need to find an item <strong>once</strong>. Take a reference photo of it (press <strong>−</strong> for the camera, then <strong>Y</strong>), and make copies at the 3D printer. Every rebuilt Pokémon Center has a printer. You can also take the photo in a friend's world or on a <a href="#how-palette">Cloud Island</a>.</p>
+      <details class="group">
+        <summary>⛰️ Smooth Rocks <small>· your first one, and how to get more</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li><strong>Your first one is free.</strong> Go to the cave in the <strong>north-west of Withered Wasteland</strong> where Onix was stuck. You need Rock Smash. Look for a <strong>glowing red Poké Ball</strong> close to where Onix was.</li>
+            <li><strong>Not there?</strong> You probably have it already. Check your storage boxes, or look at Onix's habitat, because it uses one.</li>
+            <li><strong>Copy it.</strong> Take a reference photo and print more for <strong>2 Rare Pokémetal each</strong>. You can photograph the one at Onix's home, so you don't have to move it.</li>
+            <li><strong>Trade for it.</strong> Give <a href="#how-collect">Gimmighoul or Gholdengo</a> a Rainbow Feather, a Silver Feather or an appraised Lost Relic. The gift is <strong>random</strong>, so a Smooth Rock is a lucky extra. Keep 5 of each feather for the Clear Bell and Tidal Bell first.</li>
+            <li><strong>Starmie Doll island <span class="dlc">DLC</span>:</strong> Smooth Rocks can be found lying around there.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Farm</th><th>Smooth Rocks</th><th>To copy them (you have 1)</th></tr></thead>
+              <tbody>
+                <tr><td>A dry home for 1 Pokémon</td><td>1</td><td>Nothing</td></tr>
+                <tr><td>Push-button berry farm</td><td>8</td><td>14 Rare Pokémetal</td></tr>
+                <tr><td>Push-button crop farm</td><td>Up to 20. Fewer works too, but slower.</td><td>Up to 38 Rare Pokémetal</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>So start with the Sprinkler farm, and save the push-button farms for later in the game.</p>
+        </div>
+      </details>
+      <details class="group">
+        <summary>💧 Sprinklers <small>· found in Rocky Ridges</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li><strong>Copy it (fastest):</strong> there is one near the Pokémon Center in <strong>Rocky Ridges</strong>. Take a reference photo and print it for <strong>4 Pokémetal</strong>.</li>
+            <li><strong>Or craft it:</strong> it takes only <strong>1 Iron ore</strong>, but you need the recipe. The recipe comes from the <strong>daily special</strong> in the shop or from <strong>sparkling ripples</strong> in water. Both are random, so check every day.</li>
+          </ol>
+        </div>
+      </details>
+      <details class="group">
+        <summary>✨ Pokémetal and Rare Pokémetal <small>· you need these for copies</small></summary>
+        <div class="plan-body">
+          <ul>
+            <li><strong>Mine it:</strong> eat a <strong>Hamburger Steak</strong> to power up Rock Smash, then break the shiny metal blocks. <strong>Sparkling Skylands</strong> has the most: near the Pokémon Center waterfall, on Tinkmaster's island and under the east island.</li>
+            <li><strong>Once a day:</strong> take the <strong><a href="#dolls">Dragonite Doll</a></strong> to the Sky Dream Island for more.</li>
+            <li><strong>Smelt the fragments</strong> in a furnace with a Burn Pokémon. A few blocks also drop <em>Rare</em> fragments.</li>
+            <li><strong>Buy it:</strong> any area's shop has Pokémetal at <strong>Lv. 6</strong> and Rare Pokémetal at <strong>Lv. 7</strong>.</li>
+            <li><strong>Swap it:</strong> give Porygon-Z a Star Piece to get Rare Pokémetal. Craft 1 Star Piece from 99 Stardust, which lies on the ground on <a href="#islands">Dream Islands</a>.</li>
+            <li><strong>Check sparkling ripples.</strong> After you have all the recipes, they start giving both kinds.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group">
+        <summary>🧰 Boxes, gates, switches, huts <small>· where to buy or craft</small></summary>
+        <div class="plan-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>How to get it</th><th>Copy cost</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Community Box</strong></td><td>Recipe: Withered Wasteland shop, Lv. 4. Craft with 2 Lumber.</td><td>2 Pokémetal</td></tr>
+                <tr><td><strong>Stone hut kit</strong></td><td>Rocky Ridges shop, Lv. 2. Fits any Pokémon.</td><td>1 Rare</td></tr>
+                <tr><td><strong>Leaf hut kit</strong></td><td>Withered Wasteland shop, Lv. 2. Also fits any Pokémon, so use it early on.</td><td>1 Rare</td></tr>
+                <tr><td><strong>Smelting furnace</strong></td><td>Found in Rocky Ridges. Craft with 4 Iron ore + 4 Stone.</td><td>–</td></tr>
+                <tr><td><strong>Mini floodgate</strong></td><td>Buy it in the Bleak Beach shop, Lv. 5. If you find the recipe, craft it with 1 Iron ore.</td><td>4 Pokémetal</td></tr>
+                <tr><td><strong>Wall switch</strong></td><td>Recipe: Bleak Beach shop, Lv. 6. Craft with 1 Pokémetal + 1 Iron ingot. This is cheaper than copying.</td><td>2 Rare</td></tr>
+                <tr><td><strong>Humidifier</strong></td><td>Photograph the one in Sparkling Skylands. The recipe comes after you register 260 Pokémon.</td><td>1 Rare</td></tr>
+                <tr><td><strong>Damp Rock</strong></td><td>From <a href="#how-collect">Gimmighoul or Gholdengo</a> (random), or the Starmie Doll island <span class="dlc">DLC</span></td><td>2 Rare</td></tr>
+                <tr><td><strong>Vending machine</strong></td><td>Photograph one in Withered Wasteland or Bleak Beach</td><td>4 Pokémetal</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
 
       <h3>📐 Farms to copy, block by block</h3>
       <p>Each small map shows the farm <strong>from above</strong>, and one square is one block. Tap a farm to open it. They go from easiest to hardest.</p>
@@ -1216,7 +1545,7 @@
         </div>
       </details>
 
-      <div class="tip"><strong>Before you build with Smooth Rocks:</strong> each one dries everything up to 5 blocks away, so keep them far from your other crops and habitats. Rain makes the soil wet again, so add a roof. Smooth Rocks come from Gimmighoul or Gholdengo trades, and you can copy them for 2 Rare Pokémetal each. The shop in Bleak Beach sells Mini floodgates from Lv. 5.</div>
+      <div class="tip"><strong>Before you build with Smooth Rocks:</strong> each one dries everything up to 5 blocks away, so keep them far from your other crops and habitats. Rain makes the soil wet again, so add a roof. See <strong>🔑 How to get the important items</strong> above for where to find them.</div>
 
       <h3>🌱 Crop farm tips</h3>
       <ul>
@@ -1247,7 +1576,7 @@
       <h3>New in the December update (3.0.0)</h3>
       <ul>
         <li><strong>Can't find an item?</strong> Buy the item-search upgrade from the shop. Then look up the item in the Collection part of your Pokédex to see where it is.</li>
-        <li><strong>Missing a berry seed?</strong> Gimmighoul and Gholdengo can now give you seeds for berries you don't have. Swap them feathers or appraised relics.</li>
+        <li><strong>Missing a berry seed?</strong> <a href="#how-collect">Gimmighoul and Gholdengo</a> can now give you seeds for berries you don't have. Swap them feathers or appraised relics.</li>
         <li><strong>Drone camera:</strong> buy it from the shop to take photos from the air.</li>
         <li><strong>More room:</strong> more Pokémon can live in one town, and the photo album now holds 200 photos.</li>
       </ul>
@@ -1363,10 +1692,10 @@
           <tbody>
             <tr><td><strong>Leaf</strong></td><td>–</td><td>Cut tall grass or vines</td></tr>
             <tr><td><strong>Fresh Water</strong></td><td>Plain</td><td>Vending machines, or the shop from Rocky Ridges Lv. 3</td></tr>
-            <tr><td><strong>Wheat</strong></td><td>Dry</td><td>Grow it, or find it in Rocky Ridges and Skylands</td></tr>
-            <tr><td><strong>Bean</strong></td><td>Sweet</td><td>Grow it, or find it in Rocky Ridges</td></tr>
-            <tr><td><strong>Tomato</strong></td><td>Sour</td><td>Grow it, or find it in Skylands</td></tr>
-            <tr><td><strong>Potato</strong></td><td>Bitter</td><td>Dragonite Doll island, then grow it</td></tr>
+            <tr><td><strong>Wheat</strong></td><td>Dry</td><td>Grow it. See <a href="#howto">all the vegetables</a></td></tr>
+            <tr><td><strong>Bean</strong></td><td>Sweet</td><td>Grow it. See <a href="#howto">all the vegetables</a></td></tr>
+            <tr><td><strong>Tomato</strong></td><td>Sour</td><td>Grow it. See <a href="#howto">all the vegetables</a></td></tr>
+            <tr><td><strong>Potato</strong></td><td>Bitter</td><td>Grow it. See <a href="#howto">all the vegetables</a></td></tr>
             <tr><td><strong>Fresh carrot</strong></td><td>Spicy</td><td>Wild in Withered Wasteland and Palette Town</td></tr>
             <tr><td><strong>Seaweed</strong></td><td>Bitter</td><td>Washed up in Bleak Beach and Palette Town</td></tr>
             <tr><td><strong>Cave mushrooms</strong></td><td>Dry</td><td>Caves in Rocky Ridges, Clefairy Doll island</td></tr>
@@ -1424,9 +1753,9 @@
       <p>After the Bleak Beach story, you can leave one dish a day at Mosslax's altar. The dish's flavour decides what bonus you get for the rest of the day:</p>
       <ul>
         <li><strong>Spicy:</strong> more Pokémon show up in habitats (great when hunting new ones)</li>
-        <li><strong>Sweet:</strong> find more ancient artefacts when digging</li>
+        <li><strong>Sweet:</strong> find more <a href="#how-relics">relics and fossils</a> when digging</li>
         <li><strong>Bitter:</strong> more rare items, sparkling ripples and Honey</li>
-        <li><strong>Dry:</strong> better chance of seeing Lugia and Ho-Oh, who drop rare feathers (Mosslax's favourite)</li>
+        <li><strong>Dry:</strong> better chance of seeing Lugia and Ho-Oh, who drop <a href="#how-feathers">rare feathers</a> (Mosslax's favourite)</li>
         <li><strong>Sour:</strong> better items in the shop, and 10% off</li>
         <li><strong>Plain:</strong> make friends with Pokémon faster</li>
       </ul>
@@ -1450,7 +1779,7 @@
       <ol>
         <li>Find <span class="pk" data-dex="425">Drifloon</span> on the west beach of Withered Wasteland.</li>
         <li>Make its habitat: place <strong>3 campfires</strong> side by side and have a fire Pokémon light them.</li>
-        <li>To travel, put a <strong>doll</strong> on the ground and look at it. Drifloon flies you to that doll's island.</li>
+        <li>To travel, put a <strong><a href="#dolls">doll</a></strong> on the ground and look at it. Drifloon flies you to that doll's island.</li>
       </ol>
       <div class="table-wrap">
         <table>
@@ -1468,11 +1797,30 @@
         </table>
       </div>
       <div class="tip"><strong>Tip:</strong> You only get <strong>one island a day</strong>. You can go back as often as you like, but things don't grow back until tomorrow. Need copper for Skylands 3F? Use the Clefairy Doll.</div>
+      <h3 id="dolls">🧸 Where to get the dolls</h3>
+      <p>You keep a doll after using it, so you only need one of each.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doll</th><th>Where to find it</th><th>Palette Town shop</th></tr></thead>
+          <tbody>
+            <tr><td>Eevee Doll</td><td>In an old house on a small island in Bleak Beach</td><td>Lv. 2</td></tr>
+            <tr><td>Pikachu Doll</td><td>In an old house on a small island in Bleak Beach</td><td>Lv. 3</td></tr>
+            <tr><td>Clefairy Doll</td><td>Glowing spots in Bleak Beach, or in Skylands</td><td>–</td></tr>
+            <tr><td>Arcanine Doll</td><td>Glowing spots in Rocky Ridges</td><td>Lv. 5</td></tr>
+            <tr><td>Dragonite Doll</td><td>Glowing spots in Skylands</td><td>Lv. 6</td></tr>
+            <tr><td>Substitute Doll</td><td>Glowing spots in any area</td><td>Lv. 7</td></tr>
+            <tr><td>Ditto Doll</td><td>Glowing spots in any area</td><td>Lv. 8</td></tr>
+            <tr><td>Starmie Doll <span class="dlc">DLC</span></td><td>Glowing spots in Bubbly Basin</td><td>–</td></tr>
+            <tr><td>Butterfree Doll <span class="dlc">DLC</span></td><td>A gift from Galcremie, after its first requests</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>See <a href="#how-relics">how to dig up glowing spots</a> and <a href="#how-palette">how to get to Palette Town</a>.</p>
       <h3>🎒 What to bring</h3>
       <ul>
         <li><strong>An empty bag.</strong> When it fills up, fly home, put everything in a box, and go back the same day.</li>
         <li><strong>A Storage Pokémon</strong> to hold extra items: <span class="pk" data-dex="317">Swalot</span> (90 items) or <span class="pk" data-dex="316">Gulpin</span> (30 items). Got a <strong>Portal pod</strong>? Carry it in your bag to store things too.</li>
-        <li><strong>A Search Pokémon and a Dowsing Machine</strong> to find buried treasure.</li>
+        <li><strong>A Search Pokémon and a Dowsing Machine</strong> to find <a href="#how-relics">buried treasure</a>.</li>
         <li><strong>Food.</strong> There's no Pokémon Center there to refill your PP. Hamburger steaks are best, and they help you break hard rocks.</li>
         <li><strong>Leave nothing behind.</strong> Anything still on the island disappears at 5 AM.</li>
       </ul>
@@ -1530,7 +1878,7 @@
         <li><label><input type="checkbox" data-id="e-2"><span><strong>2.</strong> 10 Beans, 10 Tomatoes, 10 Wheat</span></label></li>
         <li><label><input type="checkbox" data-id="e-3"><span><strong>3.</strong> 20 Lumber, 5 Fluff, 10 Paper</span></label></li>
         <li><label><input type="checkbox" data-id="e-4"><span><strong>4.</strong> 40 Bricks, 20 Gold Ingots, 50 Concrete</span></label></li>
-        <li><label><input type="checkbox" data-id="e-5"><span><strong>5.</strong> 50 electricity connected to the building, 10 Crystal Fragments, 5 Tinkagears</span></label></li>
+        <li><label><input type="checkbox" data-id="e-5"><span><strong>5.</strong> 50 <a href="#how-power">electricity</a> connected to the building, 10 Crystal Fragments, 5 Tinkagears</span></label></li>
         <li><label><input type="checkbox" data-id="e-6"><span><strong>6.</strong> 4 Industrial Beds, 4 Resort Lights, 4 Office Desks</span></label></li>
         <li><label><input type="checkbox" data-id="e-7"><span><strong>7.</strong> Washing Machine, Refrigerator, Game Boy, plus Environment Level 5 in Bleak Beach, Rocky Ridges and Skylands</span></label></li>
         <li><label><input type="checkbox" data-id="e-8"><span><strong>8.</strong> 1 Cherished Photo (any photo from your album)</span></label></li>
@@ -1608,7 +1956,7 @@
 
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (function () {
   var SPRITE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
@@ -1746,8 +2094,44 @@
   });
 
   document.querySelectorAll('.pk[data-dex]').forEach(function (el) {
+    var p = MON[el.textContent];
+    if (p && !el.closest('label, summary, a, h3')) {   // tap it to see how to get it
+      el.dataset.mon = p[0];
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.click(); });
+    }
     el.insertBefore(sprite(el.dataset.dex), el.firstChild);
   });
+
+  // plain Pokémon names in the text become links to the checklist too
+  (function () {
+    var names = Object.keys(MON).filter(function (n) { return n !== 'Ditto'; }).sort(function (a, b) { return b.length - a.length; });
+    if (!names.length) return;
+    var re = new RegExp('(^|[^A-Za-z\u00C0-\u024F-])(' + names.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ")(?![A-Za-z\u00C0-\u024F-]| [Dd]oll| Island)", 'g');
+    document.querySelectorAll('.card .body li, .card .body td, .card .body p').forEach(function (block) {
+      var walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = walk.nextNode())) {
+        if (n.parentElement.closest('li, td, p') === block && !n.parentElement.closest('label, a, button, summary, .pk, #poke-groups')) nodes.push(n);
+      }
+      nodes.forEach(function (t) {
+        var text = t.nodeValue, at = 0, out = document.createDocumentFragment(), m;
+        re.lastIndex = 0;
+        while ((m = re.exec(text))) {
+          var from = m.index + m[1].length;
+          out.appendChild(document.createTextNode(text.slice(at, from)));
+          var b = make('button', 'mon', m[2]);
+          b.type = 'button';
+          b.dataset.mon = MON[m[2]][0];
+          out.appendChild(b);
+          at = re.lastIndex = from + m[2].length;
+        }
+        if (!at) return;
+        out.appendChild(document.createTextNode(text.slice(at)));
+        t.parentNode.replaceChild(out, t);
+      });
+    });
+  })();
 
   // what an item turns into: [from, to, how]
   var TURNS = [
@@ -1801,6 +2185,14 @@
     return dl.appendChild(make('dd'));
   }
 
+  // words in "where to find it" that have their own explanation
+  var HELP = [
+    [/Gimmighoul/, '#how-collect', 'How to find Gimmighoul'],
+    [/buried treasure|glowing terrain|from a Relic/i, '#how-relics', 'How to dig up treasure'],
+    [/Ho-Oh when|Lugia when/, '#how-feathers', 'How to catch the feathers'],
+    [/Dream Island|Doll island/i, '#islands', 'How to visit Dream Islands'],
+    [/Palette Town|Cloud Island/, '#how-palette', 'How to get to Palette Town or a Cloud Island']
+  ];
   function fillItem(box, it) {
     var name = it[0], dl = make('dl'), dd, dish = DISH[name];
     if (it[2]) addPart(dl, 'What it does').textContent = it[2];
@@ -1818,8 +2210,18 @@
       if (it[8]) addPart(dl, 'Guides disagree').textContent = it[8];
       if (it[5]) addPart(dl, 'Get the recipe from').textContent = it[5];
     }
-    if (it[3]) addPart(dl, 'Where to find it').textContent = it[3];
-    if (DATA.litter[name]) addPart(dl, 'Dropped by').textContent = DATA.litter[name].join(', ');
+    if (it[3]) {
+      dd = addPart(dl, 'Where to find it');
+      dd.textContent = it[3];
+      HELP.forEach(function (h) {
+        if (!h[0].test(it[3])) return;
+        var a = make('a', '', h[2]);
+        a.href = h[1];
+        dd.appendChild(make('br'));
+        dd.appendChild(a);
+      });
+    }
+    if (DATA.litter[name]) addPart(dl, 'Dropped by').appendChild(monLinks(pick(DATA.litter[name])));
     TURNS.forEach(function (t) {
       if (t[0] === name) { dd = addPart(dl, 'Turns into'); dd.appendChild(itemButton(t[1])); dd.appendChild(document.createTextNode(t[2])); }
       if (t[1] === name) { dd = addPart(dl, 'Made from'); dd.appendChild(itemButton(t[0])); dd.appendChild(document.createTextNode(t[2])); }
@@ -2316,7 +2718,8 @@
   function openTarget(hash) {
     if (!hash || hash.length < 2) return;
     var el = document.getElementById(hash.slice(1));
-    if (el && el.tagName === 'DETAILS') el.open = true;
+    for (var d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    return el;
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
@@ -2333,7 +2736,8 @@
   menu.addEventListener('click', function (e) {
     if (e.target === menu || e.target.closest('a')) menu.close();   // tapped outside, or picked a section
   });
-  openTarget(location.hash);
+  var startAt = openTarget(location.hash);
+  if (startAt) startAt.scrollIntoView();
 
   // ---------- open / close all ----------
   var toggleBtn = document.getElementById('toggle-all');
@@ -2410,7 +2814,7 @@
           hit = titleHit || norm(g.textContent).indexOf(q) !== -1;
           if (hit) {
             any = true;
-            g.querySelectorAll('li').forEach(function (li) { li.hidden = false; li.removeAttribute('data-search-hidden'); });
+            g.querySelectorAll('li, tr').forEach(function (li) { li.hidden = false; li.removeAttribute('data-search-hidden'); });
           }
         }
         g.hidden = !hit;
