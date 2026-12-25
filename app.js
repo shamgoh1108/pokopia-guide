@@ -80,7 +80,7 @@
     location.reload();
   });
 
-  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); }
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/迷/g, '谜'); }
   function make(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -322,7 +322,7 @@
 
   var USED = {}, KEYS = [];
   DATA.items.forEach(function (it) {
-    KEYS.push({ name: norm(it[0]), zh: zhName(it[0]).toLowerCase(), text: norm(it[1] + ' ' + it[2]) });
+    KEYS.push({ name: norm(it[0]), zh: norm(zhName(it[0])), text: norm(it[1] + ' ' + it[2]) });
     it[4].forEach(function (r) { (USED[r[0]] = USED[r[0]] || []).push(it[0]); });
   });
   DATA.dishes.forEach(function (d) {

@@ -1,7 +1,7 @@
 // Offline support: the page itself is network-first (so updates show up),
 // icons and Pokémon pictures are cache-first.
-var CACHE = 'bao-pokopia-v7';
-var CORE = ['./', './index.html', './style.css?v=7', './app.js?v=7', './data.js?v=7', './extra.js?v=7', './zh.js?v=7', './pics/i0.webp', './pics/i1.webp', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
+var CACHE = 'bao-pokopia-v8';
+var CORE = ['./', './index.html', './style.css?v=8', './app.js?v=8', './data.js?v=8', './extra.js?v=8', './zh.js?v=8', './pics/i0.webp', './pics/i1.webp', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }));

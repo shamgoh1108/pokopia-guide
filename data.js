@@ -1237,7 +1237,7 @@ window.POKOPIA = {
 ["Gravel","Blocks","","Withered Wasteland · Dream Islands: Eevee Doll",[],"",0],
 ["Limestone","Blocks","Turn it into Concrete in a Concrete mixer. Also for luxury furniture.","Rocky Ridges caves · Sparkling Skylands · Clefairy Doll island",[],"",0],
 ["Glowing stone","Blocks","","Rocky Ridges · Dream Islands: Arcanine Doll",[],"",0],
-["Mysterious stone","Blocks","","Sparkling Skylands · Dream Islands: Dragonite Doll",[],"",0],
+["Mysterious stone","Blocks","A see-through block for decorating. No recipe or habitat in the guides uses it. Worth 10 trade points (15 if they like it), and the 3D printer can't copy it. Don't mix it up with the Mysterious Slates: those are the 27 you collect for Mew.","Sparkling Skylands · Dream Islands: Dragonite Doll",[],"",0],
 ["Ice","Blocks","","Palette Town · Freezing Chambers kit (comes with the building) · Dream Islands: Eevee, Clefairy Doll",[],"",0],
 ["Cracked sandstone","Blocks","","Withered Wasteland · Bleak Beach · Rocky Ridges · Sparkling Skylands · Bubbly Basin · Dream Islands: Pikachu, Eevee, Clefairy, Arcanine, Dragonite Doll",[["Sandstone",1],["Stone",1]],"Shop - Palette Town Lv. 8",0],
 ["Rusted Wall","Blocks","","Dream Islands: Pikachu Doll",[],"",0],
@@ -1828,7 +1828,18 @@ window.POKOPIA = {
 ["Trapinch bag","Accessories","","Large lost stylish relic · Galcremie Accessory Exchange",[],"",1],
 ["Healing wings","Accessories","","Large lost stylish relic · Galcremie Accessory Exchange",[],"",1],
 ["Black wings","Accessories","","Large lost stylish relic · Galcremie Accessory Exchange",[],"",1],
-["Iron scaffold plank","Buildings","","",[["Iron ingot",1]],"Daily shop special, or sparkling ripples in water",0]
+["Iron scaffold plank","Buildings","","",[["Iron ingot",1]],"Daily shop special, or sparkling ripples in water",0],
+["Decorated Sweet Heart","Food","Event item for Swirlix. You swap it for café furniture.","Swirlix's event (not announced yet): give Beautiful flowers to your Pokémon",[],"",0],
+["Pancakes","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Buneary parfait","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Café latte","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Chocolate fountain","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Hanging menu board","Outdoor","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Coffee machine","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Cake display case","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Pastry display","Misc.","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Counter stool","Furniture","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0],
+["Wall-mounted counter","Furniture","","Swirlix's event (not announced yet): swap 1 Decorated Sweet Heart",[],"",0]
 ],
 "dishes":[
 ["Simple salad","Salad",["Leaf"],"","Plain",0,1],
@@ -2142,7 +2153,9 @@ window.POKOPIA = {
 ["Abundant apples","Syrupy Apple tree + harvest basket",3],
 ["Sweet apple pie","Apple pie + table (any) + seat (any)",3],
 ["Apple kitchen","Appley blender + Dipplin mixing bowl + kitchen scale + 3 × kitchen table",3],
-["Present delivery","Sleigh + 2 × ornamental Stantler",3]
+["Present delivery","Sleigh + 2 × ornamental Stantler",3],
+["Deluxe café combo","3 × pancakes + 3 × Buneary parfait + 3 × café latte + 2 × table (large) + 4 × table (any)",3],
+["Well-stocked patisserie","Pastry display + cake display case + coffee machine + table (any)",3]
 ],
 "pokemon":[
 ["bulbasaur",1,"Bulbasaur",0,1,["Grow"],[[0,0,0,0,""],[21,0,0,0,""]],""],
@@ -2463,6 +2476,8 @@ window.POKOPIA = {
 ["dipplin",1011,"Dipplin",3,13,["Grow","Recycle"],[[271,1,0,0,""]],""],
 ["hydrapple",1019,"Hydrapple",3,14,["Trade","Recycle"],[[271,1,0,0,""]],""],
 ["delibird",225,"Delibird",3,15,["Storage"],[[274,0,0,0,""]],""],
+["swirlix",684,"Swirlix",3,16,["Litter"],[[275,0,0,0,""]],"The event for this one has not been announced yet, so you cannot get it for now."],
+["slurpuff",685,"Slurpuff",3,17,["Litter","Search"],[[276,0,0,0,""]],"The event for this one has not been announced yet, so you cannot get it for now."],
 ["shellder",90,"Shellder",1,1,["Scrub","Litter"],[[210,0,0,0,""],[217,0,0,0,""]],""],
 ["cloyster",91,"Cloyster",1,2,["Scrub","Litter"],[[213,0,0,0,""]],""],
 ["horsea",116,"Horsea",1,3,["Water"],[[215,0,0,0,""]],""],
