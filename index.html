@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -105,7 +105,7 @@
     <h2>🗺️ Story checklist</h2>
     <div class="body">
       <div class="progress" id="story-progress"></div>
-      <p>There are 4 story areas. Start in <strong>Withered Wasteland</strong>, then do <strong>Bleak Beach</strong> and <strong>Rocky Ridges</strong> in either order, and finish with <strong>Sparkling Skylands</strong>. Every area follows the same pattern: rebuild its Pokémon Center (needs Environment Level 3), then finish its big request.</p>
+      <p>There are 4 story areas. Start in <strong>Withered Wasteland</strong>, then do <strong>Bleak Beach</strong> and <strong>Rocky Ridges</strong> in either order, and finish with <strong>Sparkling Skylands</strong>. Every area follows the same pattern: <a href="#how-center">rebuild its Pokémon Center</a> (needs Environment Level 3), then finish its big request.</p>
       <p>Gold boxes show the <strong>must-have Pokémon, moves and food</strong> for each area.</p>
 
       <div class="area">
@@ -388,6 +388,31 @@
             <li><strong>Pole recipe:</strong> in a Poké Ball on the small island south-west of Bleak Beach. 2 Iron ore + 2 Stone make 5 poles.</li>
             <li><strong>Want it tidy?</strong> Finish Porygon's request in Skylands to craft a small Wireless power transmitter.</li>
             <li><strong>Inside houses:</strong> a connected cottage or house powers everything inside. Huts don't, so put a Mini generator in the hut.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="group" id="how-center">
+        <summary>🏥 …rebuild a Pokémon Center? <small>· materials and helpers for every area</small></summary>
+        <div class="plan-body">
+          <ol>
+            <li>Get that area to <strong>Environment Level 3</strong>.</li>
+            <li>Buy the rebuild kit in that area's PC Shop for <strong>1,000 Life Coins</strong>.</li>
+            <li>Go to the box in front of the ruined Center and put in the materials below.</li>
+            <li>Bring <strong>8 Pokémon</strong>: one <strong>Build</strong> (like <span class="pk" data-dex="532">Timburr</span>), one <strong>Bulldoze</strong> (like <span class="pk" data-dex="95">Onix</span>), one with the area's own skill below, and any 5 others. Only 5 can follow you at once, so make two trips.</li>
+            <li>It is finished after the next <strong>5 AM</strong>.</li>
+          </ol>
+          <ul class="rows">
+            <li><span><strong>Withered Wasteland</strong></span><div>20&nbsp;Lumber, 20&nbsp;Stone, 10&nbsp;Leaves, 10&nbsp;Vine rope</div><div>Skill: <strong>Chop</strong> (like <span class="pk" data-dex="123">Scyther</span>)</div></li>
+            <li><span><strong>Bleak Beach</strong></span><div>10&nbsp;Twine, 30&nbsp;Bricks, 10&nbsp;Sea glass fragments, 5&nbsp;Iron ore</div><div>Skill: <strong>Water</strong> (like <span class="pk" data-dex="7">Squirtle</span>)</div></li>
+            <li><span><strong>Rocky Ridges</strong></span><div>25&nbsp;Stone, 25&nbsp;Copper ingots, 25&nbsp;Iron ingots, 5&nbsp;Crystal fragments</div><div>Skill: <strong>Crush</strong> (like <span class="pk" data-dex="74">Geodude</span>)</div></li>
+            <li><span><strong>Sparkling Skylands</strong></span><div>25&nbsp;Pokémetal, 25&nbsp;Concrete, 25&nbsp;Glass, 25&nbsp;Gold ingots</div><div>Skill: <strong>Gather</strong> (like <span class="pk" data-dex="203">Girafarig</span>)</div></li>
+            <li><span><strong>Palette Town</strong></span><div>20&nbsp;Lumber, 20&nbsp;Stone, 10&nbsp;Leaves, 10&nbsp;Vine rope</div><div>Skill: <strong>Chop</strong> (like <span class="pk" data-dex="123">Scyther</span>)</div></li>
+            <li><span><strong>Bubbly Basin <span class="dlc">DLC</span></strong></span><div>25&nbsp;Star-spotted rock, 5&nbsp;Shiny pearls, 10&nbsp;Seashells, 10&nbsp;Sea glass fragments</div><div>Skill: <strong>Scrub</strong> (like <span class="pk" data-dex="90">Shellder</span>)</div></li>
+          </ul>
+          <ul>
+            <li><strong>Kit not in the shop?</strong> In Withered Wasteland, put your Ditto Flag on your house and talk to Professor Tangrowth first. In Bubbly Basin, build the Ocean Temple first.</li>
+            <li><strong>Raise the Environment Level:</strong> build more habitats so more Pokémon move in, and make their homes nicer. Ask one "How's your comfort level?" and it tells you what it wants.</li>
+            <li><strong>Levels to aim for:</strong> level 3 for the rebuild kit, level 5 in all 4 story areas to finish the game, and level 10 for a kit of that area's Center.</li>
           </ul>
         </div>
       </details>
@@ -693,7 +718,7 @@
             <tr><td><strong>Iron &amp; paper from rubbish</strong></td><td><strong>Recycle:</strong> <span class="pk" data-dex="568">Trubbish</span></td><td>Hand over rubbish to get Iron Ore, or Wastepaper to get Paper.</td></tr>
             <tr><td><strong>Bricks &amp; ingots</strong></td><td><strong>Burn:</strong> <span class="pk" data-dex="4">Charmander</span>, <span class="pk" data-dex="255">Torchic</span></td><td>Hand over Squishy Clay to make Bricks. Use a furnace to smelt ore into ingots.</td></tr>
             <tr><td><strong>Building a kit</strong></td><td><strong>Build:</strong> <span class="pk" data-dex="532">Timburr</span>, <span class="pk" data-dex="66">Machop</span></td><td>Put down the kit, then bring the builder to it with "Follow me!". Extra builders finish it faster.</td></tr>
-            <tr><td><strong>Rebuilding a Pokémon Center</strong></td><td>Build + Bulldoze + Chop</td><td>Needs a big team of about 8 Pokémon.</td></tr>
+            <tr><td><strong>Rebuilding a Pokémon Center</strong></td><td>Build + Bulldoze + one more skill</td><td>Needs 8 Pokémon. <a href="#how-center">See the list for every area</a>.</td></tr>
             <tr><td><strong>Faster crops</strong></td><td><strong>Grow:</strong> <span class="pk" data-dex="1">Bulbasaur</span>, <span class="pk" data-dex="722">Rowlet</span></td><td>Keep it near the farm or bring it along while farming.</td></tr>
             <tr><td><strong>Electricity</strong></td><td><strong>Generate:</strong> <span class="pk" data-dex="25">Pikachu</span>, <span class="pk" data-dex="921">Pawmi</span></td><td>Powers lights and machines for a while. Needed in the Bleak Beach story. <a href="#how-power">More ways to make power</a>.</td></tr>
             <tr><td><strong>Free items, hands-free</strong></td><td><strong>Litter + Gather</strong></td><td>Litter Pokémon drop items near their habitat. Put a Community Box nearby plus a Gather Pokémon, and it collects the items into the box for you.</td></tr>
@@ -721,7 +746,7 @@
             <tr><td><strong>Everyday exploring</strong></td><td>Burn, Chop, Crush, Grow, Build. For example Charmander, Scyther, Geodude, Bulbasaur, Timburr.</td></tr>
             <tr><td><strong>Building day</strong></td><td>3–4 Build Pokémon + 1 Burn</td></tr>
             <tr><td><strong>Cooking day</strong></td><td>Chef Dente + whichever helpers your recipes need</td></tr>
-            <tr><td><strong>Dream Island trip</strong></td><td>Crush, Chop, Burn, <strong>Storage</strong> (<span class="pk" data-dex="316">Gulpin</span> or <span class="pk" data-dex="317">Swalot</span>) and <strong>Search</strong> (like Drilbur, with a <a href="#how-relics">Dowsing Machine</a>)</td></tr>
+            <tr><td><strong>Dream Island trip</strong></td><td><span class="pk" data-dex="317">Swalot</span> (Storage), <span class="pk" data-dex="530">Excadrill</span> (Search + Chop), <span class="pk" data-dex="58">Growlithe</span> (Search + Burn), <span class="pk" data-dex="16">Pidgey</span> (Search + Fly), <span class="pk" data-dex="74">Geodude</span> (Crush). <a href="#islands">What else to bring</a>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1402,7 +1427,10 @@
       <ul>
         <li><strong>An empty bag.</strong> When it fills up, fly home, put everything in a box, and go back the same day.</li>
         <li><strong>A Storage Pokémon</strong> to hold extra items: <span class="pk" data-dex="317">Swalot</span> (90 items) or <span class="pk" data-dex="316">Gulpin</span> (30 items). Got a <strong>Portal pod</strong>? Carry it in your bag to store things too.</li>
+        <li><strong>A good team of 5:</strong> <span class="pk" data-dex="317">Swalot</span> (Storage), <span class="pk" data-dex="530">Excadrill</span> (Search + Chop), <span class="pk" data-dex="58">Growlithe</span> (Search + Burn), <span class="pk" data-dex="16">Pidgey</span> (Search + Fly), <span class="pk" data-dex="74">Geodude</span> (Crush). No Excadrill yet? Bring <span class="pk" data-dex="529">Drilbur</span>.</li>
         <li><strong>A Search Pokémon and a Dowsing Machine</strong> to find <a href="#how-relics">buried treasure</a>.</li>
+        <li><strong>One Search Pokémon is enough</strong> to use the machine. It gets tired after a while, so bring food for it, or a second one to take over.</li>
+        <li><strong>Leave at home:</strong> Gather, Litter and Grow Pokémon. They help around your home, not on a one-day island.</li>
         <li><strong>Food.</strong> There's no Pokémon Center there to refill your PP. Hamburger steaks are best, and they help you break hard rocks.</li>
         <li><strong>Leave nothing behind.</strong> Anything still on the island disappears at 5 AM.</li>
       </ul>
@@ -1501,12 +1529,12 @@
 
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
-<script src="data.js?v=6"></script>
-<script src="extra.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="extra.js?v=7"></script>
 <script>
   // the Chinese text is only loaded when it is needed
-  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=6"><\/script>'); } } catch (e) {}
+  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=7"><\/script>'); } } catch (e) {}
 </script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
