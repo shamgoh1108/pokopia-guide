@@ -212,6 +212,7 @@
       txt.appendChild(make('b', '', M(p)));
       if (other) txt.appendChild(make('span', 'other', ' ' + other));
       skillTags(tags, BY_ID[id].skills);
+      likes(p).forEach(function (f) { if (f) tags.appendChild(flavourLink(f, true)); });
       txt.appendChild(tags);
       lines.forEach(function (t) { txt.appendChild(make('small', '', t)); });
       ways.forEach(function (t, i) { txt.appendChild(make('small', 'way', (i ? T('or ') : '') + t)); });
@@ -371,6 +372,33 @@
     return span;
   }
 
+  // ---------- flavours ----------
+  // [what Mosslax does, the bonus for a food of level 1, 2 and 3]
+  var FLAVOURS = {
+    Spicy: ['More Pokémon show up', 'Pokémon show up in habitats a bit more often', 'Pokémon show up in habitats more often', 'Pokémon show up in habitats a lot more often'],
+    Sweet: ['More buried treasure', '+3 buried treasures in each area', '+6 buried treasures in each area', '+9 buried treasures in each area'],
+    Bitter: ['More ripples and Honey', '+1 sparkling ripple and whirlpool, +2 Honey', '+2 sparkling ripples and whirlpools, +3 Honey', '+3 sparkling ripples and whirlpools, +4 Honey'],
+    Dry: ['More Lugia and Ho-Oh', 'Lugia and Ho-Oh show up a bit more often', 'Lugia and Ho-Oh show up more often', 'Lugia and Ho-Oh show up a lot more often'],
+    Sour: ['A better shop', 'Better shop items, +1 discount', 'Better shop items, +2 discounts', 'Better shop items, +3 discounts'],
+    Plain: ['Faster friendship', 'Friendship grows a bit faster', 'Friendship grows faster', 'Friendship grows a lot faster']
+  };
+  var FLAVOUR_HELP = { Sweet: ['#how-relics', 'How to dig up treasure'], Dry: ['#how-feathers', 'How to catch the feathers'], Spicy: ['#habitats', 'See every habitat'], Plain: ['#friends', 'More ways to make friends'] };
+  var LEVELS = ['Not sure which level', '★ Small bonus', '★★ Medium bonus', '★★★ Big bonus'];
+  var STRONG = ['Vibrant hamburger steak', 'Bitter hamburger steak', 'Crushed-berry salad', 'Flavorful soup', 'Crouton salad', 'Bread bowl', 'Healthy soup', 'Fluffy bread', 'Explosive hamburger steak', 'Coffee parfait smoothie', 'Refreshing soda smoothie'];
+  var UNSURE = /^(pumpkin candy|syrupy apple|party cake)$/i;
+  function foodLevel(name) { return STRONG.indexOf(name) !== -1 ? 3 : DISH[name] ? 2 : UNSURE.test(name) ? 0 : 1; }
+  function flavourLink(f, like) {
+    var el = make('a', 'skill flav', (like ? '❤ ' : '') + F(f));
+    el.href = '#flavour-' + f;
+    return el;
+  }
+  function likes(p) { return (X.l && X.l[p[0]] || '').split('').map(function (i) { return ['Sweet', 'Sour', 'Spicy', 'Bitter', 'Dry'][i]; }); }
+  function addFlavour(dl, name, f) {
+    addPart(dl, T('Flavour')).appendChild(flavourLink(f));
+    var lv = foodLevel(name), dd = addPart(dl, T('For Mosslax'));
+    dd.textContent = T(LEVELS[lv]) + (lv ? (ZH ? '：' : ': ') + T(FLAVOURS[f][lv]) : '');
+  }
+
   var AFTER = {
     Salad: 'Leafage gets stronger: hold ZR to grow a bigger patch',
     Soup: 'Water Gun gets stronger: hold ZR to spray wider',
@@ -388,11 +416,11 @@
       on.appendChild(document.createTextNode('🔥 ' + T('To light it: {0}', K('Burn')) + ' '));
       on.appendChild(helpers('Burn'));
     }
-    addPart(dl, T('Flavour')).textContent = F(d[4]);
     addPart(dl, T('After eating')).textContent = (x[2] ? T('Extra strong!') + ' ' : '') + T(AFTER[d[1]]);
     if (typeof x[0] === 'string') addPart(dl, T('Lasts')).textContent = T('{0} min {1} sec', x[0].split(':')[0], x[0].split(':')[1]);
     else addPart(dl, T('PP back')).textContent = x[0] || T('Not confirmed yet');
     if (x[1]) addPart(dl, T('Trade value')).textContent = T('{0} (or {1} if they like it)', x[1], x[1] * 1.5);
+    addFlavour(dl, d[0], d[4]);
   }
   function dishParts(d) {
     var box = make('div', 'parts');
@@ -426,7 +454,7 @@
       addPart(dl, T('Cook it with')).appendChild(dishParts(dish));
       if (dish[3]) addPart(dl, T('Helper needed')).appendChild(helperLine(dish));
       addDishFacts(dl, dish);
-    } else if (flavour(name)) addPart(dl, T('Flavour')).textContent = F(flavour(name));
+    } else if (flavour(name)) addFlavour(dl, name, flavour(name));
     if (it[4].length) {
       dd = addPart(dl, T('Craft it with'));
       it[4].forEach(function (r) { dd.appendChild(itemButton(r[0], (r[1] ? r[1] + ' × ' : '') + N(r[0]))); });
@@ -806,12 +834,63 @@
     nm.dataset.item = name;
     txt.appendChild(nm);
     if (otherName(name)) txt.appendChild(make('span', 'other', ' ' + otherName(name)));
-    if (flavour(name)) txt.appendChild(make('span', 'skill', F(flavour(name))));
+    if (flavour(name)) txt.appendChild(flavourLink(flavour(name)));
     if (ITEM[name] && ITEM[name][6]) txt.appendChild(dlcTag());
     while (li.firstChild) txt.appendChild(li.firstChild);
     if (p) { p.dataset.item = name; li.appendChild(p); }
     li.appendChild(txt);
     li.dataset.also = name + ' ' + zhName(name);
+  });
+
+  // every flavour: what Mosslax gives, foods from strongest to weakest, and who likes it
+  var FOODS = DATA.items.filter(function (it) { return flavour(it[0]); });
+  Object.keys(FLAVOURS).forEach(function (f, n) {
+    var box = make('details', 'group'), body = make('div', 'fold'), sum = make('summary', '', F(f) + ' '), help = FLAVOUR_HELP[f];
+    box.id = 'flavour-' + f;
+    sum.appendChild(make('small', '', '· ' + T(FLAVOURS[f][0])));
+    box.appendChild(sum);
+    [3, 2, 1, 0].forEach(function (lv) {
+      var list = FOODS.filter(function (it) { return flavour(it[0]) === f && foodLevel(it[0]) === lv; });
+      if (!list.length) return;
+      function rank(it) { var d = DISH[it[0]]; return (it[6] ? 2 : 0) + (d && d[3] ? 1 : 0); }   // easiest to make first
+      list.sort(function (a, b) { return rank(a) - rank(b); });
+      body.appendChild(make('h3', '', T(LEVELS[lv])));
+      if (lv) body.appendChild(make('p', 'gain', T(FLAVOURS[f][lv])));
+      var chips = make('div', 'chips');
+      list.forEach(function (it) {
+        var d = DISH[it[0]], b = itemButton(it[0]);
+        if (d && d[3]) b.appendChild(make('small', '', ' 🐾 ' + K(d[3])));
+        if (it[6]) b.appendChild(dlcTag());
+        chips.appendChild(b);
+      });
+      body.appendChild(chips);
+    });
+    if (help) {
+      var a = make('a', '', T(help[1])), p = make('p');
+      a.href = help[0];
+      p.appendChild(a);
+      body.appendChild(p);
+    }
+    var fans = DATA.pokemon.filter(function (p) { return likes(p).indexOf(f) !== -1; });
+    if (fans.length) {
+      var who = make('details', 'group'), inner = make('div', 'fold');
+      who.appendChild(make('summary', '', '❤ ' + T('Pokémon that like it ({0})', fans.length)));
+      inner.appendChild(monLinks(fans));
+      who.appendChild(inner);
+      body.appendChild(who);
+    }
+    box.appendChild(body);
+    $('flavour-groups').appendChild(box);
+  });
+  // flavour words in the tips open the same page
+  all('#howto .body strong, #tricks .body strong').forEach(function (el) {
+    Object.keys(FLAVOURS).forEach(function (f) {
+      if (el.textContent !== F(f) || el.closest('a')) return;
+      var a = make('a', '', F(f));
+      a.href = '#flavour-' + f;
+      el.textContent = '';
+      el.appendChild(a);
+    });
   });
 
   // stacked rows: a name on top, then "label: text" lines. Easier to read on a phone than a wide table.
@@ -1064,14 +1143,14 @@
 
   // ---------- one topic at a time ----------
   var TAB_NAMES = {
-    cooking: 'Dishes', foods: 'Berries and ingredients', foodinfo: 'How it works', mosslax: 'Mosslax',
+    cooking: 'Dishes', foods: 'Berries and ingredients', foodinfo: 'How it works', mosslax: 'Flavours',
     collect: 'Checklist', favs: 'Favourites', habitats: 'Habitats', skills: 'Skills', friends: 'Friendship',
     story: 'Steps', start: 'Getting started', moves: 'Moves', ending: 'The ending',
     howto: 'Questions', tricks: 'Tricks', setups: 'Busy-bee setups', farming: 'Farming', helpers: 'Helpers',
     homes: 'Houses and teleport', decor: 'Decorating', materials: 'Materials', coins: 'Life Coins',
     islands: 'Dream Islands', events: 'Events'
   };
-  var ORDER = { food: ['cooking', 'foods', 'foodinfo', 'mosslax'], mon: ['collect', 'habitats', 'skills', 'friends', 'favs'], story: ['story', 'start', 'moves', 'ending'] };
+  var ORDER = { food: ['cooking', 'foods', 'mosslax', 'foodinfo'], mon: ['collect', 'habitats', 'skills', 'friends', 'favs'], story: ['story', 'start', 'moves', 'ending'] };
   var PAGES = {}, current = '', depth = 0, scrollTimer = 0;
   all('[data-page]').forEach(function (s) { if (s.id) (PAGES[s.dataset.page] = PAGES[s.dataset.page] || []).push(s.id); });
   Object.keys(ORDER).forEach(function (p) { PAGES[p] = ORDER[p]; });

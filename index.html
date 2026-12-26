@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
   <section id="home" data-page="home">
     <div id="event-now"></div>
     <div class="tiles">
-      <a href="#cooking"><span class="ico" aria-hidden="true">🍳</span><b>Food</b><small>Dishes, berries, Mosslax</small></a>
+      <a href="#cooking"><span class="ico" aria-hidden="true">🍳</span><b>Food</b><small>Dishes, berries, flavours</small></a>
       <a href="#collect"><span class="ico" aria-hidden="true">📋</span><b>Pokémon</b><small>Checklist, habitats, skills</small></a>
       <a href="#story"><span class="ico" aria-hidden="true">🗺️</span><b>Story</b><small>Steps, moves, ending</small></a>
       <a href="#howto"><span class="ico" aria-hidden="true">❓</span><b>How do I…</b><small>Swim, trade, power, tricks</small></a>
@@ -1152,7 +1152,7 @@
       <ul>
         <li><strong>Fly to a missing Pokémon:</strong> open the Pokédex, press <strong>+</strong> on the Pokémon you want, and show it to a friend with the <strong>Fly</strong> or <strong>Teleport</strong> skill (like Pidgey). It takes you to that Pokémon. You might still need Honey to attract it.</li>
         <li><strong>Look for sparkles:</strong> sparkles near objects hint at a habitat you can build there. Sparkles in water usually mean an item.</li>
-        <li><strong>Feed Mosslax something Spicy</strong> on days you're hunting for new Pokémon, so more show up.</li>
+        <li><strong>Feed Mosslax something <a href="#flavour-Spicy">Spicy</a></strong> on days you're hunting for new Pokémon, so more show up.</li>
         <li><strong>The game uses the real clock.</strong> Some Pokémon only appear at certain times, so try checking habitats in the morning and again at night.</li>
       </ul>
 
@@ -1355,26 +1355,22 @@
 
   <!-- MOSSLAX -->
   <section class="card" id="mosslax" data-page="food">
-    <h2>🍽️ Mosslax's daily treat</h2>
+    <h2>👅 Flavours and Mosslax</h2>
     <div class="body">
-      <p>After the Bleak Beach story, you can leave one dish a day at Mosslax's altar. The dish's flavour decides what bonus you get for the rest of the day:</p>
+      <p>Every food has one flavour. It matters for two things:</p>
       <ul>
-        <li><strong>Spicy:</strong> more Pokémon show up in habitats (great when hunting new ones)</li>
-        <li><strong>Sweet:</strong> find more <a href="#how-relics">relics and fossils</a> when digging</li>
-        <li><strong>Bitter:</strong> more rare items, sparkling ripples and Honey</li>
-        <li><strong>Dry:</strong> better chance of seeing Lugia and Ho-Oh, who drop <a href="#how-feathers">rare feathers</a> (Mosslax's favourite)</li>
-        <li><strong>Sour:</strong> better items in the shop, and 10% off</li>
-        <li><strong>Plain:</strong> make friends with Pokémon faster</li>
+        <li><strong>Mosslax:</strong> after the Bleak Beach story, you can leave one dish a day at Mosslax's altar. The flavour decides the bonus. It lasts until 5 AM.</li>
+        <li><strong>Your other Pokémon:</strong> give them their favourite flavour, or put it in their home, and they get happier.</li>
       </ul>
-      <p><strong>Better food means a bigger bonus:</strong> berries, vegetables and drinks are weakest, simple dishes are in the middle, and fancy dishes are strongest. The strongest ones by flavour:</p>
+      <h3>Better food, bigger bonus</h3>
       <ul>
-        <li><strong>Spicy:</strong> Crouton salad, Healthy soup or Bread bowl. Explosive hamburger steak <span class="dlc">DLC</span></li>
-        <li><strong>Sweet:</strong> Fluffy bread</li>
-        <li><strong>Bitter:</strong> Bitter hamburger steak. Coffee parfait smoothie <span class="dlc">DLC</span></li>
-        <li><strong>Dry:</strong> Crushed-berry salad</li>
-        <li><strong>Sour:</strong> Flavorful soup. Refreshing soda smoothie <span class="dlc">DLC</span></li>
-        <li><strong>Plain:</strong> Vibrant hamburger steak</li>
+        <li><strong>★ Small:</strong> berries, vegetables and drinks</li>
+        <li><strong>★★ Medium:</strong> most cooked dishes</li>
+        <li><strong>★★★ Big:</strong> 11 special dishes. They come first in every list below.</li>
       </ul>
+      <h3>Tap a flavour</h3>
+      <div id="flavour-groups"></div>
+      <p><small>🐾 = you need a Pokémon with that skill to cook it. One guide puts Crouton salad and Healthy soup at medium, but the others say big.</small></p>
     </div>
   </section>
 
@@ -1538,12 +1534,12 @@
 
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
-<script src="data.js?v=8"></script>
-<script src="extra.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="extra.js?v=9"></script>
 <script>
   // the Chinese text is only loaded when it is needed
-  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=8"><\/script>'); } } catch (e) {}
+  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=9"><\/script>'); } } catch (e) {}
 </script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

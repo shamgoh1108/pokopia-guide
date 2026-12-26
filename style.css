@@ -249,7 +249,6 @@ th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: u
 .poke-list .txt { line-height: 1.3; }
 .poke-list .txt small { display: block; color: var(--muted); font-size: 0.82rem; }
 .poke-list input:checked ~ .txt b { color: var(--muted); text-decoration: line-through; }
-.poke-list .txt .way + .way::before { content: "or "; font-weight: 600; }
 .poke-list li.flash { background: var(--gold-soft); }
 .group { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.6rem; }
 .group > summary { cursor: pointer; padding: 0.7rem 0.9rem; font-weight: 600; }
@@ -470,3 +469,10 @@ footer a { color: var(--accent); }
 .hit.mon-hit img { width: 44px; height: 44px; image-rendering: pixelated; }
 .need label { align-items: center !important; }
 .need label .pic { --s: 34px; }
+
+/* flavours */
+a.skill { text-decoration: none; border: 1px solid var(--accent); }
+dd > a.skill { margin-left: 0; }
+.skills a.skill { margin-left: 0.35rem; }
+.gain { margin: 0 0 0.3rem; font-size: 0.92rem; }
+.fold > h3 { margin: 0.9rem 0 0.1rem; font-size: 1rem; }
