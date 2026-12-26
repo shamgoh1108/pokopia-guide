@@ -473,6 +473,7 @@ footer a { color: var(--accent); }
 /* flavours */
 a.skill { text-decoration: none; border: 1px solid var(--accent); }
 dd > a.skill { margin-left: 0; }
+#poke-skill-info:empty { display: none; }
 .skills a.skill { margin-left: 0.35rem; }
 .gain { margin: 0 0 0.3rem; font-size: 0.92rem; }
 .fold > h3 { margin: 0.9rem 0 0.1rem; font-size: 1rem; }

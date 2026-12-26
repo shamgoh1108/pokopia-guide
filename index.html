@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -206,6 +206,7 @@
         <select id="poke-skill" aria-label="Show one skill"><option value="">Any skill</option></select>
         <label><input type="checkbox" id="poke-todo"> <span>Only ones I haven't found</span></label>
       </div>
+      <p id="poke-skill-info"></p>
       <p class="more f-hide" id="poke-none">No Pokémon match. Try a shorter name or another skill.</p>
       <div id="poke-groups"></div>
     </div>
@@ -1114,7 +1115,7 @@
 
       <div class="tip"><strong>Before you build with Smooth Rocks:</strong> each one dries everything up to 5 blocks away, so keep them far from your other crops and habitats. Rain makes the soil wet again, so add a roof. See <a href="#important-items">the important items</a> for where to find them.</div>
 
-      <h3>🌱 Crop farm tips</h3>
+      <h3 id="crop-tips">🌱 Crop farm tips</h3>
       <ul>
         <li>Keep a <strong>Grow</strong> Pokémon (Bulbasaur, Rowlet, Oddish) living next to the farm to speed things up.</li>
         <li>No sprinkler yet? A <strong>Water</strong> Pokémon living near a full water basin waters nearby crops for you.</li>
@@ -1419,7 +1420,7 @@
         </table>
       </div>
       <p>See <a href="#how-relics">how to dig up glowing spots</a> and <a href="#how-palette">how to get to Palette Town</a>.</p>
-      <h3>🎒 What to bring</h3>
+      <h3 id="bring">🎒 What to bring</h3>
       <ul>
         <li><strong>An empty bag.</strong> When it fills up, fly home, put everything in a box, and go back the same day.</li>
         <li><strong>A Storage Pokémon</strong> to hold extra items: <span class="pk" data-dex="317">Swalot</span> (90 items) or <span class="pk" data-dex="316">Gulpin</span> (30 items). Got a <strong>Portal pod</strong>? Carry it in your bag to store things too.</li>
@@ -1534,12 +1535,12 @@
 
 <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
-<script src="data.js?v=9"></script>
-<script src="extra.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="extra.js?v=10"></script>
 <script>
   // the Chinese text is only loaded when it is needed
-  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=9"><\/script>'); } } catch (e) {}
+  try { if (localStorage.getItem('bao-lang') === 'zh') { document.documentElement.lang = 'zh-Hans'; document.write('<script src="zh.js?v=10"><\/script>'); } } catch (e) {}
 </script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

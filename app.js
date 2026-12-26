@@ -189,8 +189,13 @@
     return img;
   }
 
-  function skillTags(el, skills) {
-    skills.forEach(function (k) { el.appendChild(make('span', 'skill', k)); });
+  function skillId(k) { return 'skill-' + k.replace(/ /g, '-'); }
+  function skillTags(el, p, plain) {
+    skillNames(p).forEach(function (name, i) {
+      var tag = make(plain ? 'span' : 'a', 'skill', name);
+      if (!plain) tag.href = '#' + skillId(p[5][i]);
+      el.appendChild(tag);
+    });
   }
 
   var ROWS = [];
@@ -204,14 +209,14 @@
       var id = 'p-' + p[0], role = STORY[p[2]] || '', ways = p[6].map(wayText), lines = [], other = ZH ? p[2] : X.m[p[0]];
       if (role) lines.push(T(role) + (ZH ? '。' : '.'));
       if (p[7]) lines.push(T(p[7]));
-      BY_ID[id] = { dex: p[1], name: M(p), skills: skillNames(p), note: lines.concat(ways.join(T(' — or '))).join(' ') };
+      BY_ID[id] = { dex: p[1], name: M(p), p: p, note: lines.concat(ways.join(T(' — or '))).join(' ') };
       var li = make('li'), label = make('label'), input = make('input'), txt = make('span', 'txt'), tags = make('span', 'skills');
       input.type = 'checkbox';
       input.dataset.id = id;
       input.dataset.group = 'poke';
       txt.appendChild(make('b', '', M(p)));
       if (other) txt.appendChild(make('span', 'other', ' ' + other));
-      skillTags(tags, BY_ID[id].skills);
+      skillTags(tags, p);
       likes(p).forEach(function (f) { if (f) tags.appendChild(flavourLink(f, true)); });
       txt.appendChild(tags);
       lines.forEach(function (t) { txt.appendChild(make('small', '', t)); });
@@ -576,7 +581,7 @@
         a.href = '#row-' + r.p[0];
         a.appendChild(sprite(r.p[1]));
         t.appendChild(make('b', '', M(r.p)));
-        skillTags(t, skillNames(r.p));
+        skillTags(t, r.p, true);
         a.appendChild(t);
         itemOut.appendChild(a);
       });
@@ -900,6 +905,7 @@
       var li = make('li');
       li.appendChild(r[0]);
       if (r.also) li.dataset.also = r.also;
+      if (r.id) li.id = r.id;
       r.slice(1).forEach(function (line) {
         if (!line[1]) return;
         var div = make('div', line[2] || '');
@@ -992,11 +998,24 @@
     ['Scrub', 'Cleans Grubby pearls into Shiny pearls.'],
     ['Trendsetting', 'Shows accessories at the shop and rates your outfit photos.']
   ];
+  // where the guide shows how to use it
+  var SKILL_HELP = {
+    Litter: 'setups', Gather: 'setups', Grow: 'crop-tips', Water: 'crop-tips', Trade: 'how-trade', Generate: 'how-power', Collect: 'how-collect',
+    Build: 'homes', Bulldoze: 'how-center', Fly: 'homes', Teleport: 'homes', Search: 'how-relics', Storage: 'bring', 'Dream Island': 'islands',
+    Burn: 'helpers', Chop: 'helpers', Crush: 'helpers', Recycle: 'helpers', Hype: 'helpers', Party: 'foodinfo'
+  };
+  function skillHelp(k) {
+    if (!SKILL_HELP[k]) return '';
+    var el = make('a', '', T('How to use it'));
+    el.href = '#' + SKILL_HELP[k];
+    return el;
+  }
   $('skill-list').appendChild(rowList(SKILL_INFO.map(function (s) {
     var who = DATA.pokemon.filter(function (p) { return p[5].indexOf(s[0]) !== -1; }), name = make('span');
     name.appendChild(make('strong', '', K(s[0]) + ' (' + who.length + ')'));
     if (X.k[s[0]] && X.k[s[0]] !== s[0]) name.appendChild(make('span', 'other', ' ' + (ZH ? s[0] : X.k[s[0]])));
-    var row = [name, ['', T(s[1])], [T('Who'), monLinks(who), 'who']];
+    var row = [name, ['', T(s[1])], ['', skillHelp(s[0])], [T('Who'), monLinks(who), 'who']];
+    row.id = skillId(s[0]);
     row.also = s[0] + ' ' + (X.k[s[0]] || '');
     return row;
   })));
@@ -1017,6 +1036,9 @@
       if (left) any = true;
     });
     $('poke-none').classList.toggle('f-hide', any);
+    var info = $('poke-skill-info'), help = k && skillHelp(k);
+    info.textContent = k ? T(SKILL_INFO.filter(function (s) { return s[0] === k; })[0][1]) + ' ' : '';
+    if (help) info.appendChild(help);
   }
   pokeBox.addEventListener('input', filterPokes);
   pokeSkill.addEventListener('change', filterPokes);
@@ -1112,6 +1134,18 @@
   });
 
   // ---------- favourites ----------
+  // skill words in the tips open the explanation too
+  all('.body strong').forEach(function (el) {
+    if (el.closest('a, summary, #skills')) return;
+    SKILL_INFO.forEach(function (s) {
+      if (s[0] === 'Paint' || el.textContent !== K(s[0])) return;   // "Paint" in the tips is the item
+      var a = make('a', '', K(s[0]));
+      a.href = '#' + skillId(s[0]);
+      el.textContent = '';
+      el.appendChild(a);
+    });
+  });
+
   function renderFavs() {
     var grid = $('fav-grid');
     grid.innerHTML = '';
@@ -1120,7 +1154,7 @@
       var p = BY_ID[id], card = make('div', 'fav'), sk = make('div', 'skills');
       card.appendChild(sprite(p.dex, p.name));
       card.appendChild(make('b', '', p.name));
-      skillTags(sk, p.skills);
+      skillTags(sk, p.p);
       card.appendChild(sk);
       card.appendChild(make('small', '', p.note));
       if (state.checks[id]) card.appendChild(make('div', 'found', T('✓ Found')));
@@ -1216,7 +1250,7 @@
       history.replaceState({ bao: 1, depth: ++depth, y: 0 }, '');
       if (target) {
         settle(function () { target.scrollIntoView({ block: /^(row-|t\d)/.test(h) ? 'center' : 'start' }); });
-        if (/^(row-|t\d)/.test(h)) flash(target);
+        if (/^(row-|skill-|t\d)/.test(h)) flash(target);
       } else settle(function () { window.scrollTo(0, 0); });
     }
     $('top-btn').classList.toggle('show', window.scrollY > 600);
